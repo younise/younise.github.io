@@ -3,7 +3,7 @@ $cream: #f2e8d4;
 $blue: #7cafd0;
 
 :root {
-  --site-sidebar-width: clamp(220px, 19.5vw, 312px);
+  --site-sidebar-width: 18rem;
   --home-paper: #f8f6f2;
   --home-surface: #fff;
   --home-ink: #1a2836;
@@ -40,6 +40,10 @@ html[data-mode='dark'] {
   padding: 2.75rem 0 1.75rem;
   // Same font on every page, so the nav always matches the homepage
   font-family: system-ui, sans-serif;
+  // Keep the sidebar's column exactly as wide as the sidebar, so nothing inside can push past its edge
+  grid-template-columns: minmax(0, 1fr);
+  // Never squeeze the nav: when the window is short (zoomed in), the sidebar scrolls instead
+  grid-template-rows: auto minmax(max-content, 1fr) auto;
 
   a, button {
     &:focus-visible {
@@ -62,7 +66,7 @@ html[data-mode='dark'] {
     margin: 0;
     padding: 0 0.95rem;
     color: $cream;
-    font: 800 clamp(1.15rem, 1.7vw, 1.6rem) / 1.35 system-ui, sans-serif;
+    font: 800 1.55rem / 1.35 system-ui, sans-serif;
     letter-spacing: -0.045em;
     white-space: nowrap;
     border: 0;
@@ -116,13 +120,14 @@ html[data-mode='dark'] {
   .sidebar-socials {
     display: flex;
     justify-content: space-between;
-    gap: 0.25rem;
-    padding: 0 0.4rem;
 
+    // Each icon's tap area is up to 44px and may shrink a little in the narrow phone sidebar,
+    // so the row never pushes the sidebar wider than the screen (which cut off the Dark mode button)
     a {
       display: grid;
       place-items: center;
-      width: 2.75rem;
+      flex: 0 1 2.75rem;
+      min-width: 0;
       height: 2.75rem;
       border: 0;
       border-radius: 50%;
@@ -186,7 +191,7 @@ body.home {
   background: var(--home-paper);
   color: var(--home-copy);
   font-family: system-ui, sans-serif;
-  --home-gutter: clamp(1.4rem, 3.33vw, 4rem);
+  --home-gutter: 3rem;
 
   h1, h2 {
     color: var(--home-ink);
@@ -200,11 +205,6 @@ body.home {
     padding-inline: 0 !important;
   }
 
-  #topbar-wrapper {
-    height: clamp(4.25rem, 6.6vw, 7rem);
-    border-bottom: 1px solid var(--home-line);
-    background: var(--home-paper);
-  }
 
   #topbar {
     padding-inline: var(--home-gutter) !important;
@@ -218,7 +218,7 @@ body.home {
 
     search {
       margin-right: 0;
-      width: clamp(13rem, 23.2vw, 23rem);
+      width: 21rem;
       max-width: none;
       padding: 0.55rem 1rem;
       border-radius: 99rem;
@@ -234,13 +234,19 @@ body.home {
     #search-input::placeholder { color: var(--home-muted); opacity: 1; }
   }
 
+  // Cap the whole homepage column (top bar, content, footer) so it stays together when zoomed far out
+  #main-wrapper > .container {
+    max-width: 100rem !important;
+    margin-inline: auto;
+  }
+
   #main-wrapper > .container > .home-columns {
     display: grid;
     align-content: start;
     justify-content: stretch !important;
     grid-template-columns: minmax(0, 1fr) minmax(13rem, 22.6%);
     column-gap: var(--home-gutter);
-    padding: clamp(2.2rem, 3.92vw, 4.7rem) var(--home-gutter) 0;
+    padding: 3.6rem var(--home-gutter) 0;
 
     > main, > aside {
       width: auto;
@@ -256,10 +262,10 @@ body.home {
   }
 
   .home-intro {
-    margin-bottom: clamp(2rem, 3vw, 3.65rem);
+    margin-bottom: 2.75rem;
 
     h1 {
-      font-size: clamp(2.3rem, 3.08vw, 4rem);
+      font-size: 2.8rem;
       line-height: 1.07;
       letter-spacing: -0.045em;
       font-weight: 850;
@@ -268,7 +274,7 @@ body.home {
     p {
       margin: 1rem 0 0;
       max-width: 33rem;
-      font-size: clamp(1rem, 1.3vw, 1.35rem);
+      font-size: 1.2rem;
       line-height: 1.65;
     }
   }
@@ -278,7 +284,7 @@ body.home {
   .home-intro.has-avatar {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2vw, 1.75rem);
+    gap: 1.75rem;
 
     @media (max-width: 575.98px) {
       flex-direction: column;
@@ -289,7 +295,7 @@ body.home {
   .home-avatar {
     position: relative;
     flex: 0 0 auto;
-    width: clamp(5.5rem, 8vw, 7.5rem);  // about the height of the headline and description together
+    width: 7.25rem;  // about the height of the headline and description together
     aspect-ratio: 1;
     margin: 7px;  // room for the ring
 
@@ -326,12 +332,12 @@ body.home {
     border-radius: 0.55rem;
     background: var(--home-surface);
     overflow: hidden;
-    margin-bottom: clamp(2rem, 2.85vw, 3.3rem);
+    margin-bottom: 2.6rem;
 
-    .home-post-copy { padding: clamp(1.15rem, 2.2vw, 2.8rem); }
+    .home-post-copy { padding: 2rem; }
 
     h2 {
-      font-size: clamp(1.4rem, 1.94vw, 2.5rem);
+      font-size: 1.8rem;
       line-height: 1.23;
       letter-spacing: -0.038em;
     }
@@ -340,8 +346,8 @@ body.home {
       border-radius: 0;
       background: $navy;
       color: $blue;
-      min-height: clamp(10rem, 18.1vw, 23rem);
-      font-size: clamp(4.5rem, 9.4vw, 11rem);
+      min-height: 16.5rem;
+      font-size: 8.6rem;
     }
 
     .home-cloud-art {
@@ -398,7 +404,7 @@ body.home {
 
     .home-post-summary {
       margin-block: 0.9rem 0;
-      font-size: clamp(0.98rem, 1.15vw, 1.3rem);
+      font-size: 1.05rem;
     }
   }
 
@@ -420,14 +426,14 @@ body.home {
 
   .home-post {
     display: grid;
-    grid-template-columns: clamp(3rem, 5vw, 6rem) minmax(0, 1fr);
-    gap: clamp(0.75rem, 1.4vw, 1.7rem);
-    padding: clamp(1.15rem, 1.67vw, 2rem) 0;
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    gap: 1.3rem;
+    padding: 1.5rem 0;
     border-bottom: 1px solid var(--home-line);
 
     .home-post-art {
       aspect-ratio: 1;
-      font-size: clamp(1.3rem, 2vw, 2.25rem);
+      font-size: 1.85rem;
     }
 
     &:nth-of-type(odd) .home-post-art {
@@ -436,7 +442,7 @@ body.home {
     }
 
     h2 {
-      font-size: clamp(1.14rem, 1.45vw, 1.85rem);
+      font-size: 1.33rem;
       line-height: 1.3;
       letter-spacing: -0.025em;
     }
@@ -453,7 +459,7 @@ body.home {
 
   .home-post-summary {
     margin: 0.55rem 0 0;
-    font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+    font-size: 0.97rem;
     line-height: 1.55;
     color: var(--home-copy);
   }
@@ -461,7 +467,7 @@ body.home {
   .home-post-meta {
     margin: 0.45rem 0 0;
     color: var(--home-muted);
-    font-size: clamp(0.78rem, 0.9vw, 1rem);
+    font-size: 0.83rem;
   }
 
   .home-section-label {
@@ -514,7 +520,7 @@ body.home {
 
   .home-start {
     margin-top: 1.9rem;
-    padding: clamp(1rem, 1.65vw, 2rem);
+    padding: 1.5rem;
     border-radius: 0.55rem;
     background: var(--home-tint);
     color: var(--home-copy);
@@ -525,11 +531,11 @@ body.home {
   }
 
   .home-pagination {
-    margin: clamp(1.8rem, 2.8vw, 3.5rem) 0 1rem;
+    margin: 2.55rem 0 1rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem clamp(0.9rem, 2.2vw, 2.5rem);
+    gap: 0.75rem 2rem;
     font-weight: 750;
 
     ul {
@@ -590,4 +596,164 @@ h1, h2, h3, h4, h5, h6,
 @keyframes home-avatar-wink {
   0%, 100% { opacity: 0; }
   15%, 70% { opacity: 1; }
+}
+
+// Footer takes the page's own background, so it blends in on the homepage too
+footer {
+  background: transparent !important;
+}
+
+body.home footer {
+  border-top-color: var(--home-line) !important;
+}
+
+// ---------------------------------------------------------------------------
+// Inner pages: use the homepage's palette, headings and side column everywhere
+// (posts, Categories, Tags, Archives, About). Chirpy's own colours are mapped
+// onto the homepage colours (--home-*), so light and dark mode both follow.
+// ---------------------------------------------------------------------------
+
+@mixin site-palette {
+  --main-bg: var(--home-paper);
+  --mask-bg: var(--home-line);
+  --main-border-color: var(--home-line);
+  --text-color: var(--home-copy);
+  --text-muted-color: var(--home-muted);
+  --heading-color: var(--home-ink);
+  --blockquote-border-color: var(--home-line);
+  --blockquote-text-color: var(--home-muted);
+  --link-color: var(--site-link);
+  --link-underline-color: var(--site-link-underline);
+  --button-bg: var(--home-surface);
+  --btn-border-color: var(--home-line);
+  --btn-backtotop-color: var(--home-muted);
+  --btn-backtotop-border-color: var(--home-line);
+  --checkbox-checked-color: var(--site-link);
+  --topbar-bg: var(--home-paper);
+  --topbar-text-color: var(--home-muted);
+  --search-border-color: var(--home-line);
+  --input-focus-border-color: #{$blue};
+  --post-list-text-color: var(--home-muted);
+  --btn-paginator-hover-color: var(--home-tint);
+  --toc-highlight: var(--site-link);
+  --toc-popup-border-color: var(--home-line);
+  --btn-share-color: var(--home-muted);
+  --btn-share-hover-color: var(--site-link);
+  --card-bg: var(--home-surface);
+  --card-hovor-bg: var(--home-tint);
+  --card-shadow: 0 0 0 1px var(--home-line);
+  --tb-odd-bg: var(--home-paper);
+  --tb-border-color: var(--home-line);
+  --tag-border: var(--home-line);
+  --tag-hover: var(--home-tint);
+  --search-tag-bg: var(--home-tint);
+  --categories-border: var(--home-line);
+  --categories-hover-bg: var(--home-tint);
+  --categories-icon-hover-color: var(--home-ink);
+  --timeline-color: var(--home-line);
+  --timeline-node-bg: var(--home-muted);
+  --highlight-bg-color: var(--home-surface);
+  --language-border-color: var(--home-line);
+}
+
+:root {
+  --site-link: #2b5f86;            // deep Carolina blue: readable on the off-white page
+  --site-link-underline: #b9d3e6;
+}
+
+@mixin site-link-dark {
+  --site-link: #9cc7e4;            // lighter Carolina blue for dark mode
+  --site-link-underline: #3d5a73;
+}
+
+// Same rules as Chirpy uses, so light/dark follow the toggle and the system setting
+@media (prefers-color-scheme: light) {
+  html:not([data-mode='dark']) { @include site-palette; }
+}
+html[data-mode='light'] { @include site-palette; }
+html[data-mode='dark'] { @include site-palette; @include site-link-dark; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) { @include site-palette; @include site-link-dark; }
+}
+
+body {
+  background: var(--home-paper);
+}
+
+// Bold headings, like the homepage (the homepage keeps its own sizes)
+body:not(.home) #main-wrapper {
+  h1, h2, h3, h4, h5 {
+    color: var(--home-ink);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    font-weight: 850;
+    letter-spacing: -0.035em;
+  }
+}
+
+// Right column (Recently Updated, Trending Tags, Contents): homepage label style
+#panel-wrapper {
+  .panel-heading {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--home-muted);
+  }
+
+  .post-tag {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--home-line);
+    border-radius: 9rem;
+    background: var(--home-surface);
+    color: var(--home-ink);
+    font-size: 0.82rem;
+    font-weight: 750;
+
+    &:hover {
+      background: var(--home-tint);
+      border-color: var(--home-line);
+      color: var(--home-ink);
+    }
+  }
+}
+
+
+// Top bar: the same on every page (height, divider, search box)
+#topbar-wrapper {
+  height: 4rem;
+  border-bottom: 0 !important;  // no divider: the space below separates the bar from the content
+  background: var(--home-paper);
+}
+
+#topbar #breadcrumb {
+  color: var(--home-muted);
+  font-size: 0.9rem;
+  font-weight: 750;
+
+  a { color: var(--home-muted); }
+  a:hover { color: var(--home-ink); }
+}
+
+@media (min-width: 992px) {
+  #topbar search {
+    margin-right: 0;
+    width: 21rem;
+    max-width: none;
+    padding: 0.55rem 1rem;
+    border-radius: 99rem;
+    border-color: var(--home-line);
+    background: var(--home-surface);
+    color: var(--home-muted);
+    gap: 0.45rem;
+
+    i { color: inherit; }
+  }
+
+  #topbar #search-input { color: var(--home-ink); }
+  #topbar #search-input::placeholder { color: var(--home-muted); opacity: 1; }
 }
