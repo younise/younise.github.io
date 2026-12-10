@@ -1,0 +1,25 @@
+<section class="home-topics">
+  <h2 class="home-section-label">Topics</h2>
+  {% assign topics = 'VMware HCX,Azure VMware Solution,Google Cloud VMware Engine,vCenter,vSphere' | split: ',' %}
+  <ul>
+    {% for topic in topics %}
+      {% assign slug = topic | slugify %}
+      {% assign kind = 'categories' %}
+      {% if topic == 'vSphere' %}{% assign kind = 'tags' %}{% endif %}
+      {% assign url = '/' | append: kind | append: '/' | append: slug | append: '/' %}
+      <li><a href="{{ url | relative_url }}">{{ topic }}</a></li>
+    {% endfor %}
+  </ul>
+  <a class="home-all-topics" href="{{ '/tags/' | relative_url }}">All topics →</a>
+</section>
+<section class="home-start">
+  <h2>Start here</h2>
+  {% assign picks = '/overview-of-azure-vmware-solution-next-evolution/,/introduction-to-google-cloud-vmware-engine/,/uniquely-identifying-virtual-machines-in-vmware-hcx/' | split: ',' %}
+  <ul>
+    {% assign labels = 'Azure VMware Solution,Google Cloud VMware Engine,Virtual machine IDs in VMware HCX' | split: ',' %}
+    {% for url in picks %}
+      {% assign pick = site.posts | where: 'url', url | first %}
+      {% if pick %}<li><a href="{{ pick.url | relative_url }}">{{ labels[forloop.index0] | escape }}</a></li>{% endif %}
+    {% endfor %}
+  </ul>
+</section>

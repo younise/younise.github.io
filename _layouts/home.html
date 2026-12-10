@@ -2,109 +2,83 @@
 layout: default
 ---
 
-{% include lang.html %}
+{% assign visible_posts = site.posts | where_exp: 'post', 'post.hidden != true' %}
+{% assign pinned_posts = visible_posts | where: 'pin', true %}
+{% assign recent_posts = visible_posts | where_exp: 'post', 'post.pin != true' %}
+{% assign ordered_posts = pinned_posts | concat: recent_posts %}
+{% assign first_page = false %}
+{% if paginator.page == 1 or paginator == nil %}
+  {% assign first_page = true %}
+{% endif %}
+{% assign per_page = paginator.per_page | default: site.paginate %}
+{% assign offset = paginator.page | default: 1 | minus: 1 | times: per_page %}
 
-{% assign all_pinned = site.posts | where: 'pin', 'true' %}
-{% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
-{% assign posts = '' | split: '' %}
-
-<!-- Get pinned posts on current page -->
-
-{% assign visible_start = paginator.page | minus: 1 | times: paginator.per_page %}
-{% assign visible_end = visible_start | plus: paginator.per_page %}
-
-{% if all_pinned.size > visible_start %}
-  {% if all_pinned.size > visible_end %}
-    {% assign pinned_size = paginator.per_page %}
-  {% else %}
-    {% assign pinned_size = all_pinned.size | minus: visible_start %}
-  {% endif %}
-
-  {% for i in (visible_start..all_pinned.size) limit: pinned_size %}
-    {% assign posts = posts | push: all_pinned[i] %}
-  {% endfor %}
+{% if first_page %}
+  {%- assign wink_photo = site.static_files | where: 'path', '/assets/img/emad-wink.png' | first -%}
+  <header class="home-intro has-avatar">
+    <div class="home-avatar">
+      <img class="home-avatar-photo" src="{{ site.avatar | relative_url }}" width="96" height="96" alt="Emad Younis">
+      {%- if wink_photo %}
+        <img class="home-avatar-wink" src="{{ wink_photo.path | relative_url }}" width="96" height="96" alt="" aria-hidden="true">
+      {%- endif %}
+    </div>
+    <div class="home-intro-text">
+      <h1>Hi, I’m Emad.</h1>
+      <p>Product Manager for VMware Cloud Foundation at Broadcom, focused on building the modern private cloud.</p>
+    </div>
+  </header>
 {% else %}
-  {% assign pinned_size = 0 %}
+  <header class="home-intro">
+    <h1>Older posts</h1>
+  </header>
 {% endif %}
 
-<!-- Get normal posts on current page -->
-
-{% assign normal_size = paginator.posts | size | minus: pinned_size %}
-
-{% if normal_size > 0 %}
-  {% if pinned_size > 0 %}
-    {% assign normal_start = 0 %}
-  {% else %}
-    {% assign normal_start = visible_start | minus: all_pinned.size %}
+{% for post in ordered_posts limit: per_page offset: offset %}
+  {% assign featured = false %}
+  {% if first_page and forloop.first %}
+    {% assign featured = true %}
   {% endif %}
-
-  {% assign normal_end = normal_start | plus: normal_size | minus: 1 %}
-
-  {% for i in (normal_start..normal_end) %}
-    {% assign posts = posts | push: all_normal[i] %}
-  {% endfor %}
-{% endif %}
-
-<div id="post-list" class="flex-grow-1 px-xl-1">
-  {% for post in posts %}
-    <article class="post-item">
-      {%- if post.image -%}
-        {%- assign src = post.image.path | default: post.image -%}
-        {%- if post.media_subpath -%}
-          {%- unless src contains '://' -%}
-            {%- assign src = post.media_subpath
-              | append: '/'
-              | append: src
-              | replace: '///', '/'
-              | replace: '//', '/'
-            -%}
-          {%- endunless -%}
-        {%- endif -%}
-        {%- assign alt = post.image.alt | xml_escape | default: 'Preview Image' -%}
-        {%- unless src contains '://' -%}
-          {%- assign src = src | relative_url -%}
-        {%- endunless -%}
-        <a href="{{ post.url | relative_url }}" class="post-thumb" tabindex="-1" aria-hidden="true">
-          <img src="{{ src }}" alt="{{ alt }}" loading="lazy">
-        </a>
-      {%- else -%}
-        <a href="{{ post.url | relative_url }}" class="post-thumb post-thumb-placeholder" tabindex="-1" aria-hidden="true">
-          <span class="placeholder-icon"><i class="fas fa-file-alt"></i></span>
-        </a>
-      {%- endif -%}
-
-      <div class="post-content">
-        <div class="post-meta-row">
-          <span class="post-date">
-            <i class="far fa-calendar fa-fw me-1"></i>
-            {% include datetime.html date=post.date lang=lang %}
-          </span>
-          {%- if post.categories.size > 0 -%}
-            <span class="post-cat-pill">{{ post.categories | first }}</span>
-          {%- endif -%}
-          {%- if post.pin -%}
-            <span class="pin-badge">
-              <i class="fas fa-thumbtack fa-fw"></i>
-              {{ site.data.locales[lang].post.pin_prompt }}
-            </span>
-          {%- endif -%}
-        </div>
-
-        <a href="{{ post.url | relative_url }}" class="post-title-link">{{ post.title }}</a>
-
-        <div class="post-excerpt">
-          <p>{% include post-summary.html %}</p>
-        </div>
-
-        <a href="{{ post.url | relative_url }}" class="read-more">
-          Read more <i class="fas fa-arrow-right fa-xs"></i>
-        </a>
-      </div>
-    </article>
-  {% endfor %}
-</div>
-<!-- #post-list -->
+  {% assign topic = post.categories | first %}
+  {% assign icon = 'fa-file-lines' %}
+  {% case topic %}
+    {% when 'Azure VMware Solution', 'Google Cloud VMware Engine', 'VMware Cloud on AWS' %}
+      {% assign icon = 'fa-cloud' %}
+    {% when 'VMware HCX', 'Hybrid Cloud Extension' %}
+      {% assign icon = 'fa-right-left' %}
+    {% when 'vCenter', 'vSphere' %}
+      {% assign icon = 'fa-server' %}
+  {% endcase %}
+  <article class="{% if featured %}home-feature{% else %}home-post{% endif %}">
+    <div class="home-post-art" aria-hidden="true">
+      {% if featured and icon == 'fa-cloud' %}
+        <span class="home-cloud-art"><span class="home-art-server"></span></span>
+      {% else %}
+        <i class="fas {{ icon }}"></i>
+      {% endif %}
+    </div>
+    <div class="home-post-copy">
+      {% capture metadata %}
+        {% if topic %}{{ topic | escape }} <span aria-hidden="true">·</span> {% endif %}
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+      {% endcapture %}
+      {% if featured %}
+        <p class="home-post-meta">
+          <span class="home-feature-label">{% if post == recent_posts.first or post == visible_posts.first %}Latest{% else %}Featured{% endif %}</span>
+          <span>{{ metadata }}</span>
+        </p>
+      {% endif %}
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      {% assign summary_length = 156 %}
+      {% if featured %}{% assign summary_length = 230 %}{% endif %}
+      <p class="home-post-summary">{% if post.home_summary %}{{ post.home_summary | escape }}{% else %}{% include post-summary.html max_length=summary_length %}{% endif %}</p>
+      {% unless featured %}<p class="home-post-meta">{{ metadata }}</p>{% endunless %}
+    </div>
+  </article>
+  {% if featured and forloop.last == false %}
+    <p class="home-section-label">More posts</p>
+  {% endif %}
+{% endfor %}
 
 {% if paginator.total_pages > 1 %}
-  {% include post-paginator.html %}
+  {% include home-pagination.html %}
 {% endif %}

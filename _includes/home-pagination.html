@@ -1,0 +1,27 @@
+<nav class="home-pagination" aria-label="Post pages">
+  {% if paginator.previous_page %}
+    <a class="home-page-direction" href="{{ paginator.previous_page_path | relative_url }}">← Newer posts</a>
+  {% endif %}
+  {% assign first_neighbor = paginator.page | minus: 1 %}
+  {% assign last_neighbor = paginator.page | plus: 1 | at_least: 3 %}
+  {% assign last_shown = 0 %}
+  <ul>
+    {% for number in (1..paginator.total_pages) %}
+      {% if number == 1 or number == paginator.total_pages or number >= first_neighbor and number <= last_neighbor %}
+        {% assign next_expected = last_shown | plus: 1 %}
+        {% if number > next_expected %}<li class="home-page-gap" aria-hidden="true">…</li>{% endif %}
+        {% if number == paginator.page %}
+          <li><span class="home-current-page" aria-current="page">{{ number }}</span></li>
+        {% else %}
+          {% assign path = '/' %}
+          {% if number > 1 %}{% assign path = site.paginate_path | replace: ':num', number %}{% endif %}
+          <li><a href="{{ path | relative_url }}" aria-label="Page {{ number }}">{{ number }}</a></li>
+        {% endif %}
+        {% assign last_shown = number %}
+      {% endif %}
+    {% endfor %}
+  </ul>
+  {% if paginator.next_page %}
+    <a class="home-page-direction" href="{{ paginator.next_page_path | relative_url }}">Older posts →</a>
+  {% endif %}
+</nav>
