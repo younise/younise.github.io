@@ -10,10 +10,9 @@ image:
   path: assets/img/2016/04/HTML5-Fling-icon-1.1.png
   alt: "HTML5 Fling icon 1 1"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - 'HTML5 Client'
-    - 'Web Client'
+    - vSphere Client
 ---
 
 ![](https://emadyounis.com/assets/img/2016/04/HTML5-Fling-icon-1.1.png?resize=166%2C166)I recently wrote about the <span style="color: #3366ff;">**[release of the vSphere HTML5 Web Client Fling](http://emadyounis.com/vcenter/new-fling-vsphere-html5-web-client/)**</span> and <span style="color: #3366ff;">**[how to configure](http://blogs.vmware.com/vsphere/2016/03/vsphere-html5-web-client-fling-getting-started.html)** </span>it. Since then there has already been an **<span style="color: #3366ff;">[update to the Fling](https://labs.vmware.com/flings/vsphere-html5-web-client)</span>**. I’ve gone through update process in my lab using the rpm, but I also decided to deploy a new OVA (version 1.1) and found a few hidden features.

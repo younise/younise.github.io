@@ -1,20 +1,17 @@
 ---
 id: 122
-title: 'vRealize Automation 6.1 (formally vCloud Automation Center) &#8211; Identity Appliance &#8211; Deployment / Configuration'
+title: 'vRealize Automation 6.1 (formerly vCloud Automation Center) – Identity Appliance – Deployment & Configuration'
 date: '2014-11-05T11:16:48-08:00'
 author: 'eyounis'
 layout: post
 guid: 'http://emadyounis.com/?p=122'
 permalink: /vrealize-automation-6-1-formally-vcloud-automation-center-identity-appliance-deployment-configuration/
 categories:
-    - 'vRealize Automation'
+    - Cloud Automation
 tags:
-    - 'Identity Appliance'
+    - vRealize Automation
     - SSO
-    - vCAC
-    - 'vCAC 6.1'
-    - VMware
-    - vRealize
+    - Installation
 image:
   path: assets/img/2014/11/vcac-logo.jpg
   alt: "vRealize Automation identity appliance deployment"

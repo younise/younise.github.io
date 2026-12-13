@@ -25,12 +25,9 @@
             </span>
 
           {% elsif forloop.last %}
-            {% if page.layout == 'post' and page.categories.size > 0 %}
-              {% comment %} Posts: show the category (the title is already the heading below) {% endcomment %}
-              {% assign crumb_cat = page.categories | last %}
-              <span>
-                <a href="{{ crumb_cat | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url }}">{{ crumb_cat }}</a>
-              </span>
+            {% if page.layout == 'post' %}
+              {% comment %} Posts: Home › post title (long titles are trimmed with …) {% endcomment %}
+              <span class="crumb-title">{{ page.title }}</span>
             {% elsif page.collection == 'tabs' %}
               <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
             {% else %}

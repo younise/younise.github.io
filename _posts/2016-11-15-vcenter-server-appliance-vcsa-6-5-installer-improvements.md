@@ -10,13 +10,10 @@ image:
   path: assets/img/2016/11/Installer.png
   alt: "Installer"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - Appliance
-    - VCSA
-    - 'VCSA 6.5'
-    - VMware
-    - 'vSphere 6.5'
+    - vCenter Server
+    - Installation
 ---
 
 The vCenter Server Appliance (VCSA) 6.5 has significant new features and improvements mentioned **[here](http://emadyounis.com/vcenter/vcenter-server-appliance-vcsa-6-5-whats-new-rundown/)**. One area of notice is the installer, which in this release not only has a new look and feel but other improvements. These improvements are not only visible from the ISO, but also during the deployment. The end result is a better experience throughout the VCSA deployment process. Let’s jump in and take a closer look.

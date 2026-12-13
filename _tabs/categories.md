@@ -1,5 +1,6 @@
 ---
-layout: categories
-icon: fas fa-stream
+layout: redirect
+redirect_to: /search/
+sitemap: false
 order: 2
 ---

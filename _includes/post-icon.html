@@ -1,0 +1,18 @@
+{%- comment -%}
+  Picks the artwork icon for a post from its topic (used on the homepage cards and the post banner).
+  Usage: {% include post-icon.html post=post %}  then read `post_icon`.
+{%- endcomment -%}
+{%- assign _p = include.post -%}
+{%- assign _topic = _p.categories | first -%}
+{%- assign post_icon = 'fa-file-lines' -%}
+{%- case _topic -%}
+  {%- when 'Hybrid Cloud' -%}
+    {%- assign post_icon = 'fa-cloud' -%}
+    {%- if _p.tags contains 'HCX' -%}{%- assign post_icon = 'fa-right-left' -%}{%- endif -%}
+  {%- when 'vSphere and vCenter' -%}{%- assign post_icon = 'fa-server' -%}
+  {%- when 'Cloud Automation' -%}{%- assign post_icon = 'fa-gears' -%}
+  {%- when 'Storage' -%}{%- assign post_icon = 'fa-database' -%}
+  {%- when 'Events' -%}{%- assign post_icon = 'fa-microphone-lines' -%}
+  {%- when 'Tools and Learning' -%}{%- assign post_icon = 'fa-toolbox' -%}
+  {%- when 'Career' -%}{%- assign post_icon = 'fa-briefcase' -%}
+{%- endcase -%}

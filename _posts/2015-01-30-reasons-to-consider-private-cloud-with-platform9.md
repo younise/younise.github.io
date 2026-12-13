@@ -10,13 +10,10 @@ image:
   path: assets/img/2015/01/Platform9.jpg
   alt: "Platform9"
 categories:
-    - 'Tech Field Day'
+    - Events
 tags:
-    - 'Tech Field Day'
-    - TFD
-    - VFD
-    - VFD4
-    - 'Virtualization Field Day'
+    - Tech Field Day
+    - OpenStack
 ---
 
 ![Platform9](https://emadyounis.com/assets/img/2015/01/Platform9.jpg?resize=254%2C147)I have to be honest, [Platform9](http://platform9.com/) caught me by surprise at VFD4 with what seemed to be their answer for an AWS like offering. Their approach is private clouds should be simple without the worry of large IT staffs and ROI. Their solution is delivered onto your existing infrastructure using a SaaS managed approached to OpenStack. Of course; as you read this and think no way can a private cloud utilizing OpenStack be simple. Well tell that to the folks at Platform9, because they’re doing it. Here are 10 reasons to consider:

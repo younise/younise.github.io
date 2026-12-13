@@ -7,7 +7,7 @@ layout: post
 guid: 'http://emadyounis.com/?p=781'
 permalink: /with-a-new-year-comes-change/
 categories:
-    - Blog
+    - Career
 image:
   path: assets/img/2015/01/vCenter-6.0.jpg
   alt: "Joining VMware as Senior Technical Marketing Engineer"

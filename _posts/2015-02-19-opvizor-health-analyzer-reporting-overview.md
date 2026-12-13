@@ -10,11 +10,8 @@ image:
   path: assets/img/2015/02/Opvizor.jpg
   alt: "Opvizor"
 categories:
-    - Tools
+    - Tools and Learning
 tags:
-    - 'Health Analyzer'
-    - Opvizor
-    - VMware
     - vSphere
 ---
 

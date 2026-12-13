@@ -9,9 +9,8 @@ permalink: /netapp-simulator-cluster-mode-getting-started-part-1/
 categories:
     - Storage
 tags:
-    - CMODE
     - NetApp
-    - vSphere
+    - Home Lab
 image:
   path: assets/img/2014/08/NetApp-Feature-Part1.png
   alt: "NetApp Simulator Cluster Mode Getting Started Part 1"

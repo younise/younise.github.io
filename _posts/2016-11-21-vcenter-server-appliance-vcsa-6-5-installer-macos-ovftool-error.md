@@ -1,6 +1,6 @@
 ---
 id: 872
-title: 'vCenter Server Appliance (VCSA) 6.5 Installer macOS Ovftool Error'
+title: 'vCenter Server Appliance (VCSA) 6.5 Installer macOS OVF Tool Error'
 date: '2016-11-21T12:42:43-08:00'
 author: 'eyounis'
 layout: post
@@ -10,14 +10,11 @@ image:
   path: assets/img/2016/11/macOS-feature-Image.png
   alt: "macOS feature Image"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - Appliance
-    - macOS
-    - VCSA
-    - 'VCSA 6.5'
-    - VMware
-    - 'vSphere 6.5'
+    - vCenter Server
+    - Installation
+    - Troubleshooting
 ---
 
 Recently, some macOS Sierra users have had an issue with the VCSA 6.5 installer. At the “Set up appliance VM” (step 5), the VCSA deployment and storage sizes are not available. The following error is received **“A problem occurred while reading the OVF file.. Error: ovftool is not available”**. Let me start by saying this is **not** an issue with the VCSA 6.5 ISO or installer, it has to do with a change in Sierra. Also, before I go any further, Sierra **is currently not supported** with the VCSA 6.5 installer. Engineering is working to support Sierra in a future update. The supported system requirements for the VCSA installer are <span style="color: #0000ff;">**[here](http://pubs.vmware.com/vsphere-65/index.jsp#com.vmware.vsphere.install.doc/GUID-BA4FA18C-1049-42AA-A5CD-DE863565251B.html#GUID-BA4FA18C-1049-42AA-A5CD-DE863565251B)**</span>. With that said, I want to shed more light on why this is happening and what options are available with Sierra.

@@ -1,6 +1,6 @@
 ---
 id: 426
-title: 'VMware Software Manager &#8211; Download Service 1.0 Released'
+title: 'VMware Software Manager – Download Service 1.0 Released'
 date: '2015-03-13T11:49:12-07:00'
 author: 'eyounis'
 layout: post
@@ -10,9 +10,9 @@ image:
   path: assets/img/2015/03/Interface-7.jpg
   alt: "Interface 7"
 categories:
-    - VMware
+    - Tools and Learning
 tags:
-    - 'Software Manager - Download Service'
+    - vSphere
 ---
 
 VMware Software Manager – Download Service 1.0 release coincides with the launch of vSphere 6.0. This tool is to assist with the download management of VMware products. It’s an easy button to download all the bits for a particular suite or individual products. The download catalog is currently limited to the following Datacenter and Cloud infrastructure products:

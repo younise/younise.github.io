@@ -1,6 +1,6 @@
 ---
 id: 482
-title: 'VM Time Travel with Tintri&#8217;s SyncVM'
+title: "VM Time Travel with Tintri's SyncVM"
 date: '2015-04-21T09:05:25-07:00'
 author: 'eyounis'
 layout: post
@@ -12,8 +12,7 @@ image:
 categories:
     - Storage
 tags:
-    - SyncVM
-    - Tintri
+    - vSphere
 ---
 
 ![](https://emadyounis.com/assets/img/2015/04/sync_vm.jpg?resize=250%2C80)

@@ -10,10 +10,9 @@ image:
   path: assets/img/2015/04/Exam-Request.jpg
   alt: "Exam Request"
 categories:
-    - VMware
+    - Tools and Learning
 tags:
-    - VCP
-    - VCP6-DCV
+    - Certification
 ---
 
 VCP6-DCV is now ready to be taken, well sort of. The exam is in beta and requires authorization. The other thing that I noticed is there is currently no blueprint to download. Instead there are tabs labeled: **Exam Topics**, **How to Prepare**, and **Additional Resources**.

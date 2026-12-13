@@ -10,13 +10,11 @@ image:
   path: assets/img/2015/07/VIO-Unsupported-Config1.jpg
   alt: "VIO Unsupported Config1"
 categories:
-    - OpenStack
+    - Cloud Automation
 tags:
     - OpenStack
-    - Ravello
     - VIO
-    - VMware
-    - vSphere
+    - Ravello
 ---
 
 ![](https://emadyounis.com/assets/img/2015/07/VIO-Unsupported-Config1.jpg?resize=264%2C300)

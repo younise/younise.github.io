@@ -1,6 +1,6 @@
 ---
 id: 226
-title: 'vRealize Automation 6.1 (formally vCAC) – Scripted IaaS Database'
+title: 'vRealize Automation 6.1 (formerly vCAC) – Scripted IaaS Database'
 date: '2014-12-12T11:00:59-08:00'
 author: 'eyounis'
 layout: post
@@ -10,14 +10,11 @@ image:
   path: assets/img/2014/11/vcac-logo.jpg
   alt: "vcac logo"
 categories:
-    - 'vRealize Automation'
+    - Cloud Automation
 tags:
-    - IaaS
-    - 'MS SQL'
-    - vCAC
-    - 'vCAC 6.1'
-    - VMware
-    - vRealize
+    - vRealize Automation
+    - SQL Server
+    - Installation
 ---
 
 Recently we discussed [how to setup the IaaS database](http://emadyounis.com/vrealize-automation/vrealize-automation-6-1-formally-vcac-iaas-database/ "vRealize Automation 6.1 (formally vCAC) – IaaS Database"). Did you know there are scripts available to do the IaaS database install? There is a catch to using the scripts to pre-create the IaaS database, anyone? anyone? A pre-created IaaS database will only work with the custom install (distributed) for the IaaS Server. This supports the two scripted methods, but more on that later.

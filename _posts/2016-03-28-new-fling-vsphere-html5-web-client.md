@@ -10,10 +10,9 @@ image:
   path: assets/img/2016/03/HTML5-Fling-icon.png
   alt: "HTML5 Fling icon"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - 'HTML5 Client'
-    - 'Web Client'
+    - vSphere Client
 ---
 
 ![](https://emadyounis.com/assets/img/2016/03/HTML5-Fling-icon.png?resize=166%2C166)VMware first introduced the vSphere Web Client with the release of vSphere 5.0. The vSphere Web Client would be the future management tool replacing the vSphere client aka “Legacy, Thick or C# Client”. This would be become more evident over time with each release of vSphere. New features could only be managed through the vSphere Web Client. While the concept of a browser based client is a step in the right direction, the dependency of flash was not. Keep in mind the decision to use flash was made when it was the standard for web applications, times and standards have changed. With that change it has taken some time to work on replatforming the vSphere Web Client. This always leads to the question, when will we see a HTML5 version of the Web Client? I’m happy to announce the wait is over!

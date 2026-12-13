@@ -1,0 +1,31 @@
+---
+# Sends visitors from an old address to its new home.
+# Category and tag pages (made by jekyll-archives) go to the Posts page with that filter on;
+# other pages set redirect_to in their front matter.
+---
+{%- if page.redirect_to -%}
+  {%- assign target = page.redirect_to | relative_url -%}
+{%- elsif page.type == 'category' -%}
+  {%- assign target = page.title | slugify | prepend: '/search/?topic=' | relative_url -%}
+{%- elsif page.type == 'tag' -%}
+  {%- assign target = page.title | slugify | prepend: '/search/?tag=' | relative_url -%}
+{%- else -%}
+  {%- assign target = '/search/' | relative_url -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecting…</title>
+    <link rel="canonical" href="{{ target | absolute_url }}">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url={{ target }}">
+    <script>
+      var t = {{ target | jsonify }};
+      location.replace(t.indexOf('?') < 0 ? t + location.search : t);
+    </script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="{{ target }}">{{ target | absolute_url }}</a>.</p>
+  </body>
+</html>

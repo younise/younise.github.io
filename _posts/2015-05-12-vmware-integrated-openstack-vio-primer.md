@@ -10,11 +10,10 @@ image:
   path: assets/img/2015/05/VIO-1.jpeg
   alt: "VIO 1"
 categories:
-    - OpenStack
+    - Cloud Automation
 tags:
+    - OpenStack
     - VIO
-    - VMware
-    - vSphere
 ---
 
 ![VIO-1](https://emadyounis.com/assets/img/2015/05/VIO-1.jpeg?resize=300%2C76)Your boss has requested that you look at OpenStack and what it would take to install it into your environment. One of the requirements is to leverage your current VMware infrastructure. Of course your plate is already full, and now you need to learn a new platform. Here are a few things that should ease your mind when considering OpenStack. First, OpenStack is a framework that can use your current hardware and software infrastructure. Second, OpenStack services allow integration at the software layer with vendors like VMware. Finally, OpenStack uses drivers to translate requests to calls on the software infrastructure. Why is this important? Let’s take a look at VMware Integrated OpenStack (VIO) to answer these questions.

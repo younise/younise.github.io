@@ -1,6 +1,6 @@
 ---
 id: 1050
-title: 'Stretched Clusters for VMware Cloud on AWS &#8211; Overview'
+title: 'Stretched Clusters for VMware Cloud on AWS – Overview'
 date: '2018-05-14T12:30:39-07:00'
 author: 'eyounis'
 layout: post
@@ -10,7 +10,10 @@ image:
   path: assets/img/2018/05/Stretch-Clusters-for-VMWonAWS.png
   alt: "Stretch Clusters for VMWonAWS"
 categories:
-    - 'VMware Cloud on AWS'
+    - Hybrid Cloud
+tags:
+    - VMware Cloud on AWS
+    - Architecture
 ---
 
 VMware Cloud on AWS includes resiliency at different layers. We are all familiar with vSphere HA protecting against ESXi host failures. With VMware Cloud on AWS, ESXi hosts reside in an AWS availability zone and are protected by vSphere HA. What about protection for the availability zone the ESXi hosts reside in? While an AWS availability zone failure is a rare occurrence, customers should know they also are protected at this layer as well. A new feature called [Stretched Clusters](https://cloud.vmware.com/vmc-aws/roadmap) for VMware Cloud on AWS is designed to protect against an AWS availability zone failure. Now applications can span multiple AWS availability zones within a VMware Cloud on AWS cluster. If an application instance fails the second instance in another availability zone can take over. This, of course, depends on if the application includes this level of availability. Let’s take a look at the Stretched Clusters feature.

@@ -1,6 +1,6 @@
 ---
 id: 301
-title: 'Upgrading vRealize Automation 6.1 (formally vCAC) to 6.2'
+title: 'Upgrading vRealize Automation 6.1 (formerly vCAC) to 6.2'
 date: '2015-01-20T10:03:12-08:00'
 author: 'eyounis'
 layout: post
@@ -10,16 +10,10 @@ image:
   path: assets/img/2015/01/vRealize1.jpg
   alt: "vRealize1"
 categories:
-    - 'vRealize Automation'
+    - Cloud Automation
 tags:
-    - IaaS
-    - 'Identity Appliance'
+    - vRealize Automation
     - Upgrade
-    - vCAC
-    - 'vCAC 6.1'
-    - vRA
-    - 'vRA 6.2'
-    - 'vRA Appliance'
 ---
 
 In a previous post, we created a [Windows Server repository ](http://emadyounis.com/vmware/windows-repository-for-appliance-updates/ "Windows Repository for Offline Appliance Updates")for updates. This repository will serve to upgrade both the Identity Appliance and vRA Appliance(s). Before upgrading we need to ensure backups are in place. I know I’m preaching to the choir, but still need to stress the importance. We are not short of ways to backup the environment using VM snapshots (temporarily) and vSphere data protection to name a few. For SQL using a maintenance plan is also an option. The success of the upgrade relies on following the correct order. The steps below follow a simple deployment model but I will try to add areas where a distributed model differs.

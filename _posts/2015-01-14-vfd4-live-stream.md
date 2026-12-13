@@ -7,12 +7,9 @@ layout: post
 guid: 'http://emadyounis.com/?p=304'
 permalink: /vfd4-live-stream/
 categories:
-    - 'Tech Field Day'
+    - Events
 tags:
-    - 'GESTALT IT'
-    - VFD
-    - VFD4
-    - 'Virtualization Field Day'
+    - Tech Field Day
 image:
   path: assets/img/2014/12/VFD-Logo-400x398.png
   alt: "Virtualization Field Day 4 live stream"

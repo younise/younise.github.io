@@ -10,13 +10,10 @@ image:
   path: assets/img/2015/03/Scripted-Install.jpg
   alt: "Scripted Install"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - Appliance
-    - VCSA
-    - 'VCSA 6.0'
-    - VMware
-    - vSphere
+    - vCenter Server
+    - Installation
 ---
 
 The VCSA 6.0 has two deployment types, guided and scripted. The scripted deployment is now simplified. You are now provided several templates, 5 to be exact. Now You don’t have to just use the default templates you can add to them or even create your own. Getting started is not that hard; once all the necessary information is available. The templates are usable from a command prompt or PowerShell. Let’s walk through how to use both.

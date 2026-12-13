@@ -7,13 +7,10 @@ layout: post
 guid: 'http://emadyounis.com/?p=253'
 permalink: /windows-repository-for-appliance-updates/
 categories:
-    - VMware
+    - vSphere and vCenter
 tags:
-    - Appliance
+    - vCenter Server
     - Upgrade
-    - VMware
-    - vSphere
-    - Windows
 image:
   path: assets/img/2015/01/vRealize.jpg
   alt: "vRealize Automation offline appliance updates"

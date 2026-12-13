@@ -1,6 +1,6 @@
 ---
 id: 1013
-title: 'New Resource &#8211; The VMware vSphere 6.5 Upgrade eBook'
+title: 'New Resource – The VMware vSphere 6.5 Upgrade eBook'
 date: '2018-03-19T11:16:36-07:00'
 author: 'eyounis'
 layout: post
@@ -10,11 +10,10 @@ image:
   path: assets/img/2018/03/vSphere-Upgrade-ebook.png
   alt: "vSphere Upgrade ebook"
 categories:
-    - Upgrade
+    - vSphere and vCenter
 tags:
-    - VMware
     - vSphere
-    - 'vSphere 6.5'
+    - Upgrade
 ---
 
 Over the past year I have written several blog posts and conducted workshops on vSphere 6.5 upgrades. The intent was to help customers learn about the upgrade concepts and planning. Only by getting familiar with the concepts and planning accordingly will the execution be successful. Part of the upgrade journey is knowing what resources are available, where to find them, and how to use them . It gives me great pleasure to announce “[The Upgrading to VMware vSphere 6.5″ eBook](https://secure.vmware.com/45026_REG?touch=1&cid=70134000001SpfU). This is a new and free resource to help guide VMware customers with all stages of the vSphere 6.5 upgrade process. Let’s take a look on what’s included inside this new resource and help you impress your management and colleagues with your vSphere upgrade knowledge.

@@ -10,13 +10,11 @@ image:
   path: assets/img/2015/12/VCSA-Ravello-feature-e1449433742639.jpg
   alt: "VCSA Ravello feature"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - Appliance
+    - vCenter Server
     - Ravello
-    - VCSA
-    - 'VCSA 6.0'
-    - VMware
+    - Home Lab
 ---
 
 ![](https://emadyounis.com/assets/img/2015/12/VCSA-Ravello.png?resize=183%2C203)

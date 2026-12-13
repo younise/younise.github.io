@@ -1,6 +1,6 @@
 ---
 id: 1042
-title: 'vCenter Server Architecture Part 1 &#8211; The Basics'
+title: 'vCenter Server Architecture Part 1 – The Basics'
 date: '2018-05-07T14:07:18-07:00'
 author: 'eyounis'
 layout: post
@@ -10,11 +10,10 @@ image:
   path: assets/img/2018/05/Ring.png
   alt: "Ring"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
+    - vCenter Server
     - Architecture
-    - 'vCenter Server 6.5'
-    - 'vCenter Server 6.7'
 ---
 
 With the release of [vSphere 6.7](http://emadyounis.com/vcenter/vcenter-server-6-7-whats-new-rundown/) and 6.5 U2 comes architectural changes for vCenter Server. vCenter Server is going back to its roots of a simplified deployment model. vCenter Server used to be a single node deployment. The only debate was about its availability. Over time the architecture of vCenter Server has changed introducing a distributed deployment model. Core services like inventory, web client, SSO, and vCenter could run on separate nodes. vCenter Server had the potential of becoming six nodes in this model when adding the VCDB and VUM. The distributed deployment model became too complex for management, maintenance, and upgrades.

@@ -12,7 +12,7 @@ image:
   path: assets/img/2019/12/Next-Chapter.png
   alt: "Next Chapter"
 categories:
-    - Blog
+    - Career
 ---
 
 Time is truly precious. With a blink of an eye, the years seem to be flying by, which makes it hard to believe in about another month marks four years at VMware for me. Its been a place with no shortage of learning and growing opportunities. I also feel incredibly blessed to have gotten the chance to work and collaborate with so many talented folks across the different business units within VMware.

@@ -10,11 +10,10 @@ image:
   path: assets/img/2017/01/Penguin-1-e1483570355141.png
   alt: "Penguin 1"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - migrate2vcsa
-    - 'vCenter Server Apppliance'
-    - VCSA
+    - vCenter Server
+    - Migration
 ---
 
 <span style="color: #ff0000;">**\[Updated to include more VCSA and VMware Cloud on AWS Stickers\]**</span>

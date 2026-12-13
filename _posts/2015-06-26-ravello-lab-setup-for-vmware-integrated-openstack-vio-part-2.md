@@ -10,13 +10,12 @@ image:
   path: assets/img/2015/06/Ravello-with-VIO-Part-2.png
   alt: "Ravello with VIO Part 2"
 categories:
-    - OpenStack
+    - Cloud Automation
 tags:
     - OpenStack
-    - Ravello
     - VIO
-    - VMware
-    - vSphere
+    - Ravello
+    - Home Lab
 ---
 
 ![](https://emadyounis.com/assets/img/2015/06/Ravello-with-VIO-Part-2.png?resize=300%2C113)Previously, we talked about the prerequisites (<span style="color: #0000ff;">**[link](http://emadyounis.com/openstack/ravello-lab-setup-for-vmware-integrated-openstack-vio-part-1/)**</span>) needed for a successful VIO deployment. Now that we’ve met them, let’s take things to the next level and deploy VIO. VIO is available at no cost to those who have purchased the following VMware licensing:

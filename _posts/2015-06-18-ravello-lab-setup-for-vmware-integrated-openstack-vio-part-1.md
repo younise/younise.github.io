@@ -10,13 +10,12 @@ image:
   path: assets/img/2015/06/Ravello-with-VIO.png
   alt: "Ravello with VIO"
 categories:
-    - OpenStack
+    - Cloud Automation
 tags:
     - OpenStack
-    - Ravello
     - VIO
-    - VMware
-    - vSphere
+    - Ravello
+    - Home Lab
 ---
 
 ![](https://emadyounis.com/assets/img/2015/06/Ravello-with-VIO.png?resize=300%2C88)The past few months I have been getting more familiar with <span style="color: #0000ff;">**[OpenStack](https://www.openstack.org/)**</span>. By now it should be obvious that OpenStack will not be going away anytime soon, so it’s time to embrace it. Yes, I’m talking to you VMware admins!

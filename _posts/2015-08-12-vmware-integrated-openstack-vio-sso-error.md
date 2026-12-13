@@ -10,13 +10,12 @@ image:
   path: assets/img/2015/08/SSO-with-VIO-Graphic.png
   alt: "SSO with VIO Graphic"
 categories:
-    - OpenStack
+    - Cloud Automation
 tags:
     - OpenStack
-    - Ravello
     - VIO
-    - VMware
-    - vSphere
+    - SSO
+    - Troubleshooting
 ---
 
 ![](https://emadyounis.com/assets/img/2015/08/SSO-with-VIO-Graphic.png?resize=309%2C217)Like other VMware products, VIO leverages Single Sign On (SSO). Luckily, the SSO configuration with VIO is fairly simple. When used with vSphere 5.5 it requires IP or FQDN of your vSphere SSO along with port 7444. With vSphere 6.0 you don’t have to use a port, it’s that easy. I ran into this error while installing VIO. Here is the process I went through.

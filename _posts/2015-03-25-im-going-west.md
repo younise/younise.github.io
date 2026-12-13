@@ -1,13 +1,13 @@
 ---
 id: 462
-title: 'I&#8217;m Going West'
+title: "I'm Going West"
 date: '2015-03-25T14:14:47-07:00'
 author: 'eyounis'
 layout: post
 guid: 'http://emadyounis.com/?p=462'
 permalink: /im-going-west/
 categories:
-    - Blog
+    - Career
 image:
   path: assets/img/2015/04/sync_vm.jpg
   alt: "Joining Tintri in Mountain View California"

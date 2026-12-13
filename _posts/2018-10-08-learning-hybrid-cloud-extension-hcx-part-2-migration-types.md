@@ -10,7 +10,10 @@ image:
   path: assets/img/2018/10/HCX-Migration-Types-Blog-Logo.png
   alt: "HCX Migration Types Blog Logo"
 categories:
-    - 'Hybrid Cloud Extension'
+    - Hybrid Cloud
+tags:
+    - HCX
+    - Migration
 ---
 
 I recently attended a cloud migration session. The first thing the speaker said was “we want you to migrate to the Cloud, but we don’t care how you do it”. There was no discussion of service level agreements (SLA), dependencies, or migration options, only get to the cloud! Before migrating any workload, it’s important to have a good understanding of its SLAs, dependencies, and data. Once you have a good grasp of the workload, the next step is selecting the right migration tool or type. The following is in no particular order, but here are a few things to consider before starting a migration:

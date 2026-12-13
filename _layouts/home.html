@@ -36,15 +36,9 @@ layout: default
     {% assign featured = true %}
   {% endif %}
   {% assign topic = post.categories | first %}
-  {% assign icon = 'fa-file-lines' %}
-  {% case topic %}
-    {% when 'Azure VMware Solution', 'Google Cloud VMware Engine', 'VMware Cloud on AWS' %}
-      {% assign icon = 'fa-cloud' %}
-    {% when 'VMware HCX', 'Hybrid Cloud Extension' %}
-      {% assign icon = 'fa-right-left' %}
-    {% when 'vCenter', 'vSphere' %}
-      {% assign icon = 'fa-server' %}
-  {% endcase %}
+  {% include post-icon.html post=post %}
+  {% assign icon = post_icon %}
+  {% if featured and topic == 'Hybrid Cloud' %}{% assign icon = 'fa-cloud' %}{% endif %}
   <article class="{% if featured %}home-feature{% else %}home-post{% endif %}">
     <div class="home-post-art" aria-hidden="true">
       {% if featured and icon == 'fa-cloud' %}

@@ -1,6 +1,6 @@
 ---
 id: 206
-title: 'vRealize Automation 6.1 (formally vCAC) – IaaS Database'
+title: 'vRealize Automation 6.1 (formerly vCAC) – IaaS Database'
 date: '2014-12-05T10:00:35-08:00'
 author: 'eyounis'
 layout: post
@@ -10,14 +10,11 @@ image:
   path: assets/img/2014/11/vcac-logo.jpg
   alt: "vcac logo"
 categories:
-    - 'vRealize Automation'
+    - Cloud Automation
 tags:
-    - IaaS
-    - 'MS SQL'
-    - vCAC
-    - 'vCAC 6.1'
-    - VMware
-    - vRealize
+    - vRealize Automation
+    - SQL Server
+    - Installation
 ---
 
 Up to this point we had the convenience of deploying appliances for both [SSO](http://emadyounis.com/vrealize-automation/vrealize-automation-6-1-formally-vcloud-automation-center-identity-appliance-deployment-configuration/ "vRealize Automation 6.1 (formally vCloud Automation Center) – Identity Appliance – Deployment / Configuration") &amp; [vRA](http://emadyounis.com/vrealize-automation/vrealize-automation-6-1-formally-vcac-vra-appliance-deployment-configuration/ "vRealize Automation 6.1 (formally vCAC) – vRA Appliance Deployment & Configuration"). The deployment of the Infrastructure as a Service (IaaS) requires Microsoft Windows &amp; SQL. IaaS uses Microsoft SQL to maintain information about managed virtual machines and policies. Microsoft SQL can either be a remote server deployment or local with IaaS. So before we can setup IaaS we need to have SQL installed, let’s get started.

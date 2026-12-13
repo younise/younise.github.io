@@ -1,5 +1,7 @@
 ---
 layout: archives
-icon: fas fa-archive
+title: Search
+permalink: /search/
+icon: fas fa-search
 order: 4
 ---

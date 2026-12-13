@@ -1,6 +1,6 @@
 ---
 id: 2457
-title: 'Uniquely Identifying Virtual Machines In VMware HCX'
+title: 'Uniquely Identifying Virtual Machines in VMware HCX'
 date: '2020-03-17T08:12:40-07:00'
 author: 'eyounis'
 layout: post
@@ -10,12 +10,9 @@ image:
   path: assets/img/2020/03/HCX-VM-IDs-Feature-Image.jpg
   alt: "HCX VM IDs Feature Image"
 categories:
-    - 'VMware HCX'
+    - Hybrid Cloud
 tags:
     - HCX
-    - 'MoREF ID'
-    - 'VM InstanceUUID'
-    - 'VMware HCX'
 ---
 
 I’ve received several questions lately on what happens to a VM’s Managed Object Reference (MoRef) ID and InstanceUUID when it’s migrated across different vCenter Servers using VMware HCX. This information is essential for anything being used to identify VMs, such as provisioning systems, CMDBs, ticketing systems, and backup solutions are examples of tooling using this information.

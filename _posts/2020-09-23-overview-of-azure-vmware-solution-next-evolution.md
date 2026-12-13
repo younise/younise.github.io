@@ -11,12 +11,9 @@ guid: 'http://emadyounis.com/?p=2564'
 permalink: /overview-of-azure-vmware-solution-next-evolution/
 image: 'assets/img/Feature-Images/Azure-VMware-Solution-Feature-Image.png'
 categories:
-    - 'Azure VMware Solution'
+    - Hybrid Cloud
 tags:
-    - Azure
-    - Cloud
-    - Microsoft
-    - 'VMware Cloud'
+    - Azure VMware Solution
 ---
 
 <span data-preserver-spaces="true">The general availability (GA) for the next evolution of Azure VMware Solution (AVS) was announced <del>yesterday</del> during the [Microsoft Ignite 2020](https://news.microsoft.com/ignite-2020-book-of-news/#158-next-generation-azure-vmware-solution-now-generally-available) virtual conference. This is a joint partnership between Microsoft and VMware, where Azure VMware Solution is a Microsoft managed service built on Azure bare metal infrastructure and cloud verified by VMware. The initial launch of the Azure VMware Solution in May of 2019 was by CloudSimple; this latest release is built and architected by Microsoft, providing an integrated experience with Azure services. Azure VMware Solution is currently available in the following 10 regions: East US, North Central US, West US, UK South, Japan East, West Europe, North Europe, Canada Central, Australia East, and Southeast Asia. More regions will be available in the future; additional details can be found by searching the </span>[<span data-preserver-spaces="true">Microsoft Products available by region page</span>](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=azure-vmware&regions=all)<span data-preserver-spaces="true">. Customers running the CloudSimple Azure VMware Solution version also have a </span>[<span data-preserver-spaces="true">migration path to this latest release</span>](https://docs.microsoft.com/en-us/azure/azure-vmware/faq)<span data-preserver-spaces="true">, leveraging VMware HCX.</span>

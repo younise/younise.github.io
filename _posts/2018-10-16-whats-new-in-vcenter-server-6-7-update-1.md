@@ -1,6 +1,6 @@
 ---
 id: 1135
-title: 'What&#8217;s New in vCenter Server 6.7 Update 1'
+title: "What's New in vCenter Server 6.7 Update 1"
 date: '2018-10-16T13:18:55-07:00'
 author: 'eyounis'
 layout: post
@@ -10,10 +10,10 @@ image:
   path: assets/img/2018/10/VCSA-6.7-Update-1-Blog-Feature-Image.png
   alt: "VCSA 6 7 Update 1 Blog Feature Image"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - VCSA
-    - 'VCSA 6.7'
+    - vCenter Server
+    - "What's New"
 ---
 
 Today I’m happy to announce [vSphere 6.7 Update 1](https://my.vmware.com/en/web/vmware/info/slug/datacenter_cloud_infrastructure/vmware_vsphere/6_7) is now generally available. This release includes a single vSphere Client to manage them all. I’m referring to the HTML5 based vSphere Client, now fully featured. Also, included in this release are the necessary tools for convergence and repointing. An external Platform Services Controller (PSC) for enhanced linked mode is a thing of the past. Customers can now convert to a simplified embedded deployment supporting the same functionality.

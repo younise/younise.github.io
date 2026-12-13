@@ -10,10 +10,10 @@ image:
   path: assets/img/2018/10/Convergence-Tool-Image.png
   alt: "Convergence Tool Image"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - VCSA
-    - 'VCSA 6.7'
+    - vCenter Server
+    - Migration
 ---
 
 The embedded deployment is now VMware’s recommended deployment model for vCenter Server. This means all the required vCenter Server services are running on the same node. The release of [vSphere 6.7 Update 1 introduces the convergence CLI tool](http://emadyounis.com/whats-new-in-vcenter-server-6-7-update-1/). Customers with an existing external deployment can now change their topology to embedded. This deployment model also supports Enhanced Linked Mode (ELM). In the past, an external Platform Services Controller (PSC) was only needed for ELM. This is no longer the case with a simplified deployment model. While we are on the subject, let me clear up a few misconceptions I’ve seen about embedded deployments.

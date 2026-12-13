@@ -1,0 +1,156 @@
+---
+layout: page
+# Search page: a search box over every post (titles, topics, tags and full text),
+# topic buttons, then all posts grouped by year. The list filters as you type.
+# Old category, tag, archive and posts pages redirect here with ?topic=, ?tag= or nothing.
+---
+
+{% assign posts = site.posts | where_exp: 'p', 'p.hidden != true' %}
+{% assign oldest = posts | last %}
+{% assign by_year = posts | group_by_exp: 'p', "p.date | date: '%Y'" %}
+{% assign topic_order = 'vSphere and vCenter,Cloud Automation,Hybrid Cloud,Events,Storage,Tools and Learning,Career' | split: ',' %}
+
+<div class="archive-page" data-index="{{ '/assets/js/data/search.json' | relative_url }}">
+  <header class="archive-intro">
+    <h1>Search</h1>
+
+    <form class="archive-search" role="search" action="{{ '/search/' | relative_url }}" method="get">
+      <label for="archive-q" class="visually-hidden">Search posts</label>
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input id="archive-q" name="q" type="search" placeholder="Search posts" autocomplete="off" spellcheck="false">
+    </form>
+
+    <p class="archive-summary" aria-live="polite">{{ posts.size }} posts since {{ oldest.date | date: '%Y' }}, newest first.</p>
+
+    <nav class="archive-topics" aria-label="Filter posts by topic">
+      <a href="{{ '/search/' | relative_url }}" data-topic="" aria-pressed="true">All <span>{{ posts.size }}</span></a>
+      {%- for t in topic_order %}
+        {%- assign t_posts = site.categories[t] %}
+        {%- if t_posts %}
+          <a href="{{ '/search/' | relative_url }}?topic={{ t | slugify }}" data-topic="{{ t | slugify }}" aria-pressed="false">{{ t }} <span>{{ t_posts.size }}</span></a>
+        {%- endif %}
+      {%- endfor %}
+    </nav>
+
+    <p class="archive-tag-filter" hidden>
+      Tagged <strong class="archive-tag-name"></strong>
+      <a href="{{ '/search/' | relative_url }}" class="archive-clear">Show all posts</a>
+    </p>
+
+    <nav class="archive-years" aria-label="Jump to a year">
+      {%- for y in by_year %}
+        <a href="#y{{ y.name }}">{{ y.name }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
+
+  {% for y in by_year %}
+    <section class="archive-year" id="y{{ y.name }}" aria-labelledby="y{{ y.name }}-label">
+      <h2 class="archive-year-head" id="y{{ y.name }}-label">
+        <span class="archive-year-num">{{ y.name }}</span>
+        <span class="archive-year-count">{{ y.size }} post{% if y.size != 1 %}s{% endif %}</span>
+      </h2>
+      <ol class="archive-list">
+        {% for post in y.items %}
+          {% assign cat = post.categories | last %}
+          {%- capture tag_slugs -%}{% for tg in post.tags %}{{ tg | slugify }} {% endfor %}{%- endcapture -%}
+          {%- capture tag_names -%}{% for tg in post.tags %}{{ tg | slugify }}={{ tg | escape }}|{% endfor %}{%- endcapture -%}
+          <li data-url="{{ post.url | relative_url }}" data-topic="{{ cat | slugify }}" data-tags=" {{ tag_slugs }}" data-tag-names="{{ tag_names }}">
+            <a href="{{ post.url | relative_url }}">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d' }}</time>
+              <span class="archive-title">{{ post.title }}</span>
+              {% if cat %}<span class="archive-cat">{{ cat }}</span>{% endif %}
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endfor %}
+
+  <p class="archive-empty" hidden>No posts match <strong class="archive-empty-q"></strong>. <a href="{{ '/search/' | relative_url }}">Show all posts</a></p>
+</div>
+
+<script>
+  (function () {
+    var page = document.querySelector('.archive-page');
+    if (!page) return;
+    var rows = [].slice.call(page.querySelectorAll('.archive-list li'));
+    var years = page.querySelectorAll('.archive-year');
+    var chips = page.querySelectorAll('.archive-topics a');
+    var input = page.querySelector('#archive-q');
+    var summary = page.querySelector('.archive-summary');
+    var tagBox = page.querySelector('.archive-tag-filter');
+    var yearNav = page.querySelector('.archive-years');
+    var empty = page.querySelector('.archive-empty');
+    var defaultSummary = summary.textContent;
+    var params = new URLSearchParams(location.search);
+    var state = { topic: params.get('topic') || '', tag: params.get('tag') || '', q: params.get('q') || '' };
+
+    // Text to search for each row: its title, topic and tags now; the full post text once the index loads
+    rows.forEach(function (li) {
+      li._text = (li.textContent + ' ' + li.dataset.tagNames.replace(/[|=]/g, ' ')).toLowerCase();
+    });
+    fetch(page.dataset.index).then(function (r) { return r.json(); }).then(function (data) {
+      var byUrl = {};
+      data.forEach(function (p) { byUrl[p.url] = [p.title, p.categories, p.tags, p.content].join(' ').toLowerCase(); });
+      rows.forEach(function (li) { if (byUrl[li.dataset.url]) li._text += ' ' + byUrl[li.dataset.url]; });
+      if (state.q) apply();
+    }).catch(function () {});
+
+    function words(q) { return q.toLowerCase().split(/\s+/).filter(Boolean); }
+
+    function apply() {
+      var terms = words(state.q), shown = 0, tagName = '';
+      rows.forEach(function (li) {
+        var ok = (!state.topic || li.dataset.topic === state.topic) &&
+                 (!state.tag || li.dataset.tags.indexOf(' ' + state.tag + ' ') > -1) &&
+                 terms.every(function (w) { return li._text.indexOf(w) > -1; });
+        li.hidden = !ok;
+        if (ok) shown++;
+        if (ok && state.tag && !tagName) {
+          li.dataset.tagNames.split('|').forEach(function (p) { var kv = p.split('='); if (kv[0] === state.tag) tagName = kv[1]; });
+        }
+      });
+      years.forEach(function (sec) {
+        var n = sec.querySelectorAll('.archive-list li:not([hidden])').length;
+        sec.hidden = n === 0;
+        sec.querySelector('.archive-year-count').textContent = n + (n === 1 ? ' post' : ' posts');
+      });
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(!state.tag && c.dataset.topic === state.topic)); });
+      var filtered = state.topic || state.tag || terms.length;
+      summary.textContent = filtered ? 'Showing ' + shown + ' of ' + rows.length + ' posts.' : defaultSummary;
+      tagBox.hidden = !state.tag;
+      if (state.tag) page.querySelector('.archive-tag-name').textContent = tagName || state.tag;
+      yearNav.hidden = !!filtered;
+      empty.hidden = shown > 0;
+      page.querySelector('.archive-empty-q').textContent = state.q ? '“' + state.q.trim() + '”' : 'this filter';
+    }
+
+    function saveUrl() {
+      var p = new URLSearchParams();
+      if (state.q.trim()) p.set('q', state.q.trim());
+      if (state.topic) p.set('topic', state.topic);
+      if (state.tag) p.set('tag', state.tag);
+      var qs = p.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+    }
+
+    input.value = state.q;
+    apply();
+
+    var timer;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { state.q = input.value; apply(); saveUrl(); }, 80);
+    });
+    page.querySelector('.archive-search').addEventListener('submit', function (e) { e.preventDefault(); input.blur(); });
+
+    chips.forEach(function (c) {
+      c.addEventListener('click', function (e) {
+        e.preventDefault();
+        state.topic = c.dataset.topic; state.tag = '';
+        apply(); saveUrl();
+      });
+    });
+  })();
+</script>

@@ -10,9 +10,9 @@ image:
   path: assets/img/2015/03/Home-Lab-4.jpg
   alt: "Home Lab 4"
 categories:
-    - Tools
+    - Tools and Learning
 tags:
-    - 'Home Lab'
+    - Home Lab
 ---
 
 Home labs come with many benefits. From learning new technologies, studying for certifications, testing and more. They also come with a cost unless you have sponsors or a lab sugar daddy, these fees come out of your pocket and they can add up.

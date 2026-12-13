@@ -10,14 +10,9 @@ image:
   path: assets/img/2014/12/VFD-Logo-400x398.png
   alt: "VFD Logo"
 categories:
-    - 'Tech Field Day'
+    - Events
 tags:
-    - 'GESTALT IT'
-    - 'Tech Field Day'
-    - TFD
-    - VFD
-    - VFD4
-    - 'Virtualization Field Day'
+    - Tech Field Day
 ---
 
 ![VFD-Logo-400x398](https://emadyounis.com/assets/img/2014/12/VFD-Logo-400x398.png?resize=200%2C199)

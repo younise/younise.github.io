@@ -1,6 +1,6 @@
 ---
 id: 249
-title: 'vRealize Automation 6.1 (formally vCAC) – IaaS Install'
+title: 'vRealize Automation 6.1 (formerly vCAC) – IaaS Install'
 date: '2015-01-05T11:03:37-08:00'
 author: 'eyounis'
 layout: post
@@ -10,14 +10,10 @@ image:
   path: assets/img/2015/01/vRealize.jpg
   alt: "vRealize"
 categories:
-    - 'vRealize Automation'
+    - Cloud Automation
 tags:
-    - IaaS
-    - vCAC
-    - 'vCAC 6.1'
-    - VMware
-    - vRA
-    - vRealize
+    - vRealize Automation
+    - Installation
 ---
 
 IaaS is the component that allows the creation of blueprints and provisioning to endpoints. It also handles machine life cycle, governance, and decommissioning to name a few. IaaS also has some muscle behind it in regards to extensibility. Before getting too far in this discussion, let’s go through the IaaS installation process.

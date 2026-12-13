@@ -10,13 +10,11 @@ image:
   path: assets/img/2015/09/VCSA-Update-1-Main-Image.png
   alt: "VCSA Update 1 Main Image"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - Appliance
+    - vCenter Server
     - Upgrade
-    - 'VCSA 6.0'
-    - VMware
-    - vSphere
+    - "What's New"
 ---
 
 <span style="color: #000000;">![VCSA Update 1 - Main Image](https://emadyounis.com/assets/img/2015/09/VCSA-Update-1-Main-Image.png?resize=219%2C119)VMworld 2015 has come and gone, at least the US version. There were several sessions giving love to vCenter. This included the vCenter Server Appliance (VCSA). Here are a few of the sessions that are worth a look.</span>

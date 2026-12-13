@@ -10,13 +10,11 @@ image:
   path: assets/img/2018/09/HCX-Blog-Feature-IMG.png
   alt: "HCX Blog Feature IMG"
 categories:
-    - 'Hybrid Cloud Extension'
+    - Hybrid Cloud
 tags:
     - HCX
-    - 'Hybrid Cloud Extension'
-    - NSX
-    - VMC
-    - 'VMware Cloud on AWS'
+    - VMware Cloud on AWS
+    - Migration
 ---
 
 [Hybrid Cloud Extension (HCX)](https://hcx.vmware.com/#/home) is an all in one solution for workload mobility. Customers can freely move workloads between multiple on-premises environments as well as VMware Cloud on AWS (VMC). During the [VMworld US 2018 day 1 keynote](https://www.youtube.com/watch?v=mjYP2IuZK6k) there were several demos shown, one included a data center evacuation using HCX (51:57). The data center evacuation was using a new HCX migration type called Cloud Motion with vSphere Replication. I’ll cover the HCX migration types in a later post. The workloads were being migrated from an on-premises data center to VMware Cloud on AWS (VMC). The big deal here is the impact during the migration to the users was NONE, ZIP, ZERO downtime. And there was also no replatforming of the workloads or applications.

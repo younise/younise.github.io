@@ -10,11 +10,10 @@ image:
   path: assets/img/2017/10/Hybrid-Linked-Mode.png
   alt: "Hybrid Linked Mode"
 categories:
-    - 'VMware Cloud on AWS'
+    - Hybrid Cloud
 tags:
-    - HLM
-    - 'Hybrid Linked Mode'
-    - VMC
+    - VMware Cloud on AWS
+    - vCenter Server
 ---
 
 Hybrid Linked Mode (HLM) is a brand new feature available only for VMware Cloud on AWS (VMC), which was announced during VMworld US in August 2017. HLM provides the ability to extend an administrator’s management view from on-premises to VMC. This may sound oddly familiar if you are using Enhanced Linked Mode (ELM) in your on-premises environment. There are differences between ELM and HLM in their requirements, how they work, and what problem each is solving. William Lam has a post outlining the differences between the two features [here](https://www.virtuallyghetto.com/2017/09/enhanced-linked-mode-elm-vs-hybrid-linked-mode-hlm.html). This post will go into detail on how to get HLM implemented.

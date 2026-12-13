@@ -1,6 +1,6 @@
 ---
 id: 1021
-title: 'vCenter Server 6.7 What&#8217;s New Rundown'
+title: "vCenter Server 6.7 What's New Rundown"
 date: '2018-04-17T05:02:47-07:00'
 author: 'eyounis'
 layout: post
@@ -10,13 +10,10 @@ image:
   path: assets/img/2018/04/VCSA-Blog-Feature-Image.png
   alt: "VCSA Blog Feature Image"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - VCSA
-    - 'VCSA 6.7'
-    - VMware
-    - vSphere
-    - 'vSphere 6.7'
+    - vCenter Server
+    - "What's New"
 ---
 
 Today VMware launched [vSphere 6.7](http://vmw.re/vsphere67launch) and there are lots of new enhancements in this release. But first the news. This is the final release for both vCenter Server for Windows and the vSphere Web Client (flash). The vCenter Server path is set and has been for a while with the vCenter Server Appliance (VCSA). The vSphere Client (HTLM5) is getting close to feature complete in this release.

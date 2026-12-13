@@ -1,6 +1,6 @@
 ---
 id: 182
-title: 'vRealize Automation 6.1 (formally vCAC) – vRA Appliance Deployment &#038; Configuration'
+title: 'vRealize Automation 6.1 (formerly vCAC) – vRA Appliance Deployment & Configuration'
 date: '2014-11-20T17:43:28-08:00'
 author: 'eyounis'
 layout: post
@@ -10,13 +10,10 @@ image:
   path: assets/img/2014/11/vcac-logo.jpg
   alt: "vcac logo"
 categories:
-    - 'vRealize Automation'
+    - Cloud Automation
 tags:
-    - vCAC
-    - 'vCAC 6.1'
-    - VMware
-    - 'vRA Appliance'
-    - vRealize
+    - vRealize Automation
+    - Installation
 ---
 
 At this point we have deployed &amp; configured SSO, of course with HA and backups in mind. The next piece is the vRealize Automation appliance (vRA). The vRA appliance provides cloud management &amp; a self-service portal for vRA. We are now going walk through the deployment and configuration of the appliance.

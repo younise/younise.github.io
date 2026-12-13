@@ -1,6 +1,6 @@
 ---
 id: 279
-title: 'vCenter Appliance (vCSA) 6.0 &#8211; New &#038; Improved'
+title: 'vCenter Appliance (VCSA) 6.0 – New & Improved'
 date: '2015-02-02T15:14:31-08:00'
 author: 'eyounis'
 layout: post
@@ -10,11 +10,10 @@ image:
   path: assets/img/2015/01/vCenter-6.0.jpg
   alt: "vCenter 6 0"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - Appliance
-    - VMware
-    - vSphere
+    - vCenter Server
+    - "What's New"
 ---
 
 ![vCenter 6.0](https://emadyounis.com/assets/img/2015/01/vCenter-6.0.jpg?resize=223%2C205)

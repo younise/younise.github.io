@@ -6,14 +6,12 @@ author: 'eyounis'
 layout: post
 guid: 'http://emadyounis.com/?p=2520'
 permalink: /introduction-to-google-cloud-vmware-engine/
-image: 'assets/img/Feature-Images/Introduction-to-Google-Cloud-VMware-Engine.png'
+image: 'assets/img/Feature-Images/Introduction-to-Google-Cloud-VMware-Engine-v2.png'
 categories:
-    - 'Google Cloud VMware Engine'
+    - Hybrid Cloud
 tags:
-    - GCVE
-    - 'Google Cloud'
-    - VMware
-    - 'VMware HCX'
+    - Google Cloud VMware Engine
+    - HCX
 ---
 
 Last month [Google announced](https://cloud.google.com/blog/topics/hybrid-cloud/announcing-google-cloud-vmware-engine) a first-party and fully managed solution called Google Cloud VMware Engine (GCVE), which was in limited early access since January 2020. Google Cloud VMware Engine is [now generally available](https://cloud.google.com/blog/topics/hybrid-cloud/google-cloud-vmware-engine-is-generally-available) to all starting in US-east and US-west regions with plans to add eight more regions by the end of the year. When deployed, customers will receive a GCVE private cloud, which consists of ESXi Hosts, vCenter Server, vSAN, and NSX-T running on Google Cloud bare metal. Also included is VMware HCX, which allows customers to extend and migrate workloads from on-premises to GCVE and between GCVE private clouds.

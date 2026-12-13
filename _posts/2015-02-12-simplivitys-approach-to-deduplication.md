@@ -1,6 +1,6 @@
 ---
 id: 305
-title: 'SimpliVity&#8217;s Approach to Deduplication'
+title: "SimpliVity's Approach to Deduplication"
 date: '2015-02-12T10:03:56-08:00'
 author: 'eyounis'
 layout: post
@@ -10,13 +10,9 @@ image:
   path: assets/img/2015/02/Simplivity-Bigger.jpg
   alt: "Simplivity Bigger"
 categories:
-    - 'Tech Field Day'
+    - Events
 tags:
-    - SimpliVity
-    - 'Tech Field Day'
-    - TFD
-    - VFD
-    - VFD4
+    - Tech Field Day
 ---
 
 There are two industry standards when it comes to duplication. The first type is Inline which occurs as data is being written. Second is Post-Process where data is analyzed after being written. So what’s the difference to using one over the other?

@@ -1,6 +1,6 @@
 ---
 id: 829
-title: 'vCenter Server Appliance (VCSA) 6.5 What&#8217;s New Rundown'
+title: "vCenter Server Appliance (VCSA) 6.5 What's New Rundown"
 date: '2016-10-31T07:05:53-07:00'
 author: 'eyounis'
 layout: post
@@ -10,14 +10,10 @@ image:
   path: assets/img/2016/10/VCSA-6.5-Whats-New-Rundown-e1477888912313.png
   alt: "VCSA 6 5 Whats New Rundown"
 categories:
-    - vCenter
+    - vSphere and vCenter
 tags:
-    - Appliance
-    - VCSA
-    - 'VCSA 6.5'
-    - VMware
-    - vSphere
-    - 'vSphere 6.5'
+    - vCenter Server
+    - "What's New"
 ---
 
 During VMworld Barcelona 2016, VMware announced vSphere 6.5. With lots of new features and updates, this is one of the biggest vSphere releases we have had in a while. Leading the charge is none other than the vCenter Server Appliance (VCSA). VMware’s direction for vCenter Server is the VCSA and it’s quite evident from this release. The VCSA and its Windows counterpart remain on par when it comes to scalability. From an operational and feature perspective, the VCSA has advantages. This post is a quick rundown of the VCSA 6.5, I’ll go into more details in future blog posts. Time to take a look at what’s new and why migrate2vcsa you should 🙂
