@@ -1,9 +1,9 @@
 @use '../abstracts/breakpoints' as bp;
 
 // Disable all transitions during theme switch so the entire page flips in one frame.
-// The sidebar's sun/moon icon is left out so its animation can play.
+// The sidebar's sun/moon icon and the ".com" in the site name are left out so they can animate.
 html[data-theme-switching],
-html[data-theme-switching] *:not(.mode-icon, .mode-icon *),
+html[data-theme-switching] *:not(.mode-icon, .mode-icon *, .site-title-tld),
 html[data-theme-switching] *:not(.mode-icon *)::before,
 html[data-theme-switching] *:not(.mode-icon *)::after {
   transition: none !important;

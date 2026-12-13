@@ -1,6 +1,7 @@
 <aside aria-label="Sidebar" id="sidebar">
   <header class="profile-wrapper">
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    {%- assign title_parts = site.title | split: '.com' -%}
+    <a class="site-title" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}">{{ title_parts.first }}<span class="site-title-tld">.com</span></a>
   </header>
 
   <nav aria-label="Main navigation">

@@ -694,6 +694,15 @@ h1, h2, h3, h4, h5, h6,
 .has-wave:hover .wave-hand { transform: scale(1); }
 .has-wave:hover .wave-hand i { animation: hand-wave 0.9s ease-in-out 0.15s; }
 
+// The blue ring around the photo brightens while the hand waves
+.has-wave .home-avatar-photo,
+.has-wave .about-photo { transition: box-shadow 0.25s ease; }
+
+body.home .has-wave:hover .home-avatar-photo,
+body .has-wave:hover .about-photo {
+  box-shadow: 0 0 0 4px var(--home-paper), 0 0 0 7px #9fd3f5, 0 0 14px 7px rgba(#9fd3f5, 0.35);
+}
+
 @keyframes hand-wave {
   0%, 100% { transform: rotate(0); }
   20% { transform: rotate(18deg); }
@@ -703,7 +712,9 @@ h1, h2, h3, h4, h5, h6,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wave-hand { transition: none; }
+  .wave-hand,
+  .has-wave .home-avatar-photo,
+  .has-wave .about-photo { transition: none; }
   .has-wave:hover .wave-hand i { animation: none; }
 }
 
@@ -1218,6 +1229,23 @@ body.post article .preview-img.is-large {
 // The top bar has nothing on the right now, so the breadcrumb can use the full width on desktop
 @media (min-width: 992px) {
   #topbar #breadcrumb { max-width: none; }
+}
+
+// Sidebar name: ".com" follows the time of day. Sun orange in light mode, moonlight blue in dark mode,
+// fading in step with the sun/moon toggle animation.
+#sidebar .site-title .site-title-tld {
+  color: #ff8c00;
+  transition: color 0.5s ease 0.1s;
+}
+
+html[data-mode='dark'] #sidebar .site-title .site-title-tld { color: #9fd3f5; }
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) #sidebar .site-title .site-title-tld { color: #9fd3f5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .site-title .site-title-tld { transition: none; }
 }
 
 // Archives page: matches the homepage and About page
