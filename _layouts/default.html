@@ -32,8 +32,8 @@ layout: compress
             {%- endif -%}
           </main>
 
-          <!-- panel (not on the homepage, which is a single column) -->
-          {% unless page.layout == 'home' %}
+          <!-- panel (not on the homepage or pages that set panel: false) -->
+          {% unless page.layout == 'home' or page.panel == false %}
           <aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 text-muted">
             <div class="access">
               {% include_cached update-list.html lang=lang %}

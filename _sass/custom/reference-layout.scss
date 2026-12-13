@@ -1248,6 +1248,123 @@ html[data-mode='dark'] #sidebar .site-title .site-title-tld { color: #9fd3f5; }
   #sidebar .site-title .site-title-tld { transition: none; }
 }
 
+// 404 page: friendly message, a search box and two ways forward
+article:has(.not-found) > h1.dynamic-title { display: none; }
+
+.not-found {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 58rem;
+  margin: 2.5rem 0 4rem;
+
+  // Desktop: center the short page top to bottom between the top bar and the footer
+  @media (min-width: 768px) {
+    min-height: calc(100vh - 14rem);
+    margin: 0;
+  }
+
+  @media (max-width: 767.98px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  color: var(--home-copy);
+  font-size: 1.1rem;
+  line-height: 1.65;
+
+  h1 {
+    margin: 0.75rem 0 0.75rem !important;
+    color: var(--home-ink);
+    font-size: 2.8rem !important;
+    font-weight: 850 !important;
+    line-height: 1.07;
+    letter-spacing: -0.045em !important;
+    text-wrap: balance;  // even line breaks, no single word left on its own line
+  }
+
+  p { margin: 0 0 1.5rem; }
+}
+
+.not-found-copy { flex: 1 1 0; min-width: 0; max-width: 38rem; }
+
+// Signpost illustration on a navy panel, like the homepage post artwork
+.not-found-art {
+  flex: 0 0 auto;
+  order: 2;
+  width: 16rem;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: 0.55rem;
+  background: #{$navy};
+
+  svg { display: block; width: 100%; height: 100%; }
+
+  @media (max-width: 767.98px) { order: 0; width: 9rem; padding: 0.9rem; }
+}
+
+// The top sign swings gently once when the page opens
+.not-found-sign-top {
+  transform-box: view-box;
+  transform-origin: 100px 52px;
+  animation: not-found-swing 1.6s ease-in-out 0.3s both;
+}
+
+@keyframes not-found-swing {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-6deg); }
+  50% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-sign-top { animation: none; }
+}
+
+.not-found-code {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 9rem;
+  background: #{$cream};
+  color: #{$navy};
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.not-found .not-found-search { margin: 0 0 1.5rem; }
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.not-found .not-found-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--home-ink) !important;
+  border-radius: 0.3rem;
+  color: var(--home-ink) !important;
+  font-size: 1rem;
+  font-weight: 750;
+  text-decoration: none;
+
+  &:hover { background: var(--home-tint); }
+}
+
+.not-found .not-found-btn-primary {
+  background: var(--home-ink);
+  color: var(--home-paper) !important;
+
+  &:hover { background: var(--home-ink); opacity: 0.9; }
+}
+
 // Archives page: matches the homepage and About page
 article:has(.archive-page) > h1.dynamic-title { display: none; }
 
