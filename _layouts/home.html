@@ -14,13 +14,10 @@ layout: default
 {% assign offset = paginator.page | default: 1 | minus: 1 | times: per_page %}
 
 {% if first_page %}
-  {%- assign wink_photo = site.static_files | where: 'path', '/assets/img/emad-wink.png' | first -%}
   <header class="home-intro has-avatar">
-    <div class="home-avatar">
+    <div class="home-avatar has-wave">
       <img class="home-avatar-photo" src="{{ site.avatar | relative_url }}" width="96" height="96" alt="Emad Younis">
-      {%- if wink_photo %}
-        <img class="home-avatar-wink" src="{{ wink_photo.path | relative_url }}" width="96" height="96" alt="" aria-hidden="true">
-      {%- endif %}
+      <span class="wave-hand" aria-hidden="true"><i class="fas fa-hand"></i></span>
     </div>
     <div class="home-intro-text">
       <h1>Hi, I’m Emad.</h1>

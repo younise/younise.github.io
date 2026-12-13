@@ -158,9 +158,10 @@ html[data-mode='dark'] {
     color: $cream;
     font: 750 1rem / 1.5 system-ui, sans-serif;
 
-    i { margin-inline-end: 0.4rem; }
-    .theme-light-label i { color: #c9d1d9; }  // moon, on the "Dark mode" option
-    .theme-dark-label i { color: #ff8c00; }   // sun, on the "Light mode" option (same orange as emadyounis.com)
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
 
     &:hover { border-color: $blue !important; }
   }
@@ -173,10 +174,84 @@ html[data-mode='dark'] {
   .theme-dark-label { display: inline; }
 }
 
-html[data-mode='dark'] { @include dark-toggle-label; }
+// Animated mode icon, based on Emad's "sun into moon" reference (600 ms in total).
+// Light mode shows the moon (the "Dark mode" option); dark mode shows the sun (the "Light mode" option).
+// Sun to moon: the 8 rays retract one after another while turning, the sun fades to white,
+// a shadow sweeps in from the right to carve the crescent, then three sparkles appear.
+// Moon to sun runs the same steps in reverse.
+$mode-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+.mode-icon {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  overflow: visible;
+  color: #f4f6f8;  // moon white
+  filter: drop-shadow(0 0 2px rgba(244, 246, 248, 0.35));
+  transition: color 0.25s ease 0.15s, filter 0.25s ease 0.15s;
+
+  .mode-body, .mode-shadow, .mode-rays path, .mode-stars path {
+    transform-box: view-box;
+    transform-origin: 12px 12px;
+  }
+
+  // moon (default)
+  .mode-body { transform: scale(0.82); transition: transform 0.3s $mode-ease 0.2s; }
+  .mode-shadow { transform: translateX(0); transition: transform 0.3s $mode-ease 0.25s; }
+
+  .mode-rays path {
+    transform: rotate(45deg) scale(0);
+    opacity: 0;
+    transition: transform 0.22s ease-in, opacity 0.18s ease-in;
+  }
+
+  .mode-stars path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(1);
+    opacity: 1;
+    transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1) 0.45s, opacity 0.15s ease 0.45s;
+  }
+  .mode-stars path:nth-child(2) { transition-delay: 0.5s; }
+  .mode-stars path:nth-child(3) { transition-delay: 0.55s; }
+}
+
+// rays pull in one after another, 15 ms apart
+@for $i from 1 through 8 {
+  .mode-icon .mode-rays path:nth-child(#{$i}) { transition-delay: #{($i - 1) * 0.015}s; }
+}
+
+@mixin mode-icon-sun {
+  .mode-icon {
+    color: #ff8c00;  // same orange as emadyounis.com
+    filter: none;
+    transition: color 0.25s ease, filter 0.2s ease;
+
+    .mode-body { transform: scale(0.58); transition: transform 0.3s $mode-ease 0.1s; }
+    .mode-shadow { transform: translateX(14px); transition: transform 0.3s $mode-ease 0.05s; }
+
+    .mode-rays path {
+      transform: rotate(0) scale(1);
+      opacity: 1;
+      transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s ease;
+    }
+
+    .mode-stars path { transform: scale(0); opacity: 0; transition: transform 0.12s ease-in, opacity 0.12s ease-in; }
+  }
+
+  @for $i from 1 through 8 {
+    .mode-icon .mode-rays path:nth-child(#{$i}) { transition-delay: #{0.25 + ($i - 1) * 0.015}s; }
+  }
+}
+
+html[data-mode='dark'] { @include dark-toggle-label; @include mode-icon-sun; }
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-mode]) { @include dark-toggle-label; }
+  html:not([data-mode]) { @include dark-toggle-label; @include mode-icon-sun; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-icon, .mode-icon * { transition: none !important; }
 }
 
 @media (min-width: 992px) {
@@ -279,8 +354,7 @@ body.home {
     }
   }
 
-  // Photo beside "Hi, I'm Emad." It isn't a link. On hover it winks
-  // (swaps to emad-wink.png for a moment) once that photo is added.
+  // Photo beside "Hi, I'm Emad." It isn't a link. On hover a small hand pops out and waves.
   .home-intro.has-avatar {
     display: flex;
     align-items: center;
@@ -311,18 +385,6 @@ body.home {
     .home-avatar-photo {
       box-shadow: 0 0 0 4px var(--home-paper), 0 0 0 7px $blue;
     }
-
-    .home-avatar-wink {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-    }
-
-    &:hover .home-avatar-wink { animation: home-avatar-wink 0.9s ease; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .home-avatar:hover .home-avatar-wink { animation: none; }
   }
 
   .home-feature {
@@ -593,9 +655,44 @@ h1, h2, h3, h4, h5, h6,
   font-family: system-ui, sans-serif !important;
 }
 
-@keyframes home-avatar-wink {
-  0%, 100% { opacity: 0; }
-  15%, 70% { opacity: 1; }
+// Waving hand on the homepage and About page photos: pops out on hover and waves hello
+.has-wave { position: relative; }
+
+.wave-hand {
+  position: absolute;
+  right: -0.45rem;
+  bottom: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #{$cream};
+  color: #{$navy};
+  font-size: 1.1rem;
+  box-shadow: 0 0 0 3px var(--home-paper);
+  transform: scale(0);
+  transform-origin: 70% 90%;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  pointer-events: none;
+
+  i { transform-origin: 70% 85%; }
+}
+
+.has-wave:hover .wave-hand { transform: scale(1); }
+.has-wave:hover .wave-hand i { animation: hand-wave 0.9s ease-in-out 0.15s; }
+
+@keyframes hand-wave {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(18deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(16deg); }
+  80% { transform: rotate(-6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-hand { transition: none; }
+  .has-wave:hover .wave-hand i { animation: none; }
 }
 
 // Footer takes the page's own background, so it blends in on the homepage too
@@ -757,3 +854,293 @@ body:not(.home) #main-wrapper {
   #topbar #search-input { color: var(--home-ink); }
   #topbar #search-input::placeholder { color: var(--home-muted); opacity: 1; }
 }
+
+// ---------------------------------------------------------------------------
+// About page: same look as the homepage (photo ring, bold headings, tags, lists)
+// ---------------------------------------------------------------------------
+.about-page {
+  color: var(--home-copy);
+  font-size: 1.05rem;
+  line-height: 1.65;
+
+  h1, h2, h3 { color: var(--home-ink); margin: 0; }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem !important;
+    font-weight: 850 !important;
+    letter-spacing: 0.09em !important;
+    text-transform: uppercase;
+    color: var(--home-muted) !important;
+    padding-bottom: 0.55rem;
+    margin-bottom: 1.25rem !important;
+    border-bottom: 1px solid var(--home-line);
+
+    i {
+      display: grid;
+      place-items: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 0.35rem;
+      background: #{$cream};
+      color: #{$navy};
+      font-size: 0.85rem;
+      letter-spacing: 0;
+    }
+  }
+
+  p { margin: 0 0 0.75rem; max-width: 42rem; }
+
+  a { color: var(--site-link); text-underline-offset: 0.15em; }
+}
+
+// Intro: photo on the left, text on the right at every width, like the homepage
+.about-intro {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin: 0.5rem 0 3rem;
+
+  h1 {
+    font-size: 2.8rem !important;
+    line-height: 1.07;
+    letter-spacing: -0.045em !important;
+    font-weight: 850 !important;
+    margin: 0 0 0.5rem !important;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 575.98px) {
+    gap: 1.1rem;
+    align-items: flex-start;
+
+    h1 { font-size: 2rem !important; }
+  }
+}
+
+.about-photo-wrap {
+  flex: 0 0 auto;
+  margin: 7px;  // room for the ring
+
+  @media (max-width: 575.98px) {
+    .wave-hand { width: 1.8rem; height: 1.8rem; font-size: 0.85rem; right: -0.4rem; }
+  }
+}
+
+.about-photo {
+  display: block;
+  width: 7.25rem;
+  height: 7.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 4px var(--home-paper), 0 0 0 7px #{$blue};
+
+  @media (max-width: 575.98px) {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+}
+
+.about-role {
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: var(--home-ink);
+  margin-bottom: 0.5rem !important;
+}
+
+.about-section { margin-bottom: 3rem; }
+
+// Speaking: three small cards, one per kind of event
+.about-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.about-group {
+  padding: 1.1rem 1.25rem 0.6rem;
+  border: 1px solid var(--home-line);
+  border-radius: 0.5rem;
+  background: var(--home-surface);
+
+  h3 {
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  ul { margin: 0 !important; padding: 0 !important; list-style: none; }
+
+  li {
+    margin: 0 !important;
+    padding: 0.5rem 0 !important;
+    list-style: none;
+    border-top: 1px solid var(--home-line);
+    line-height: 1.35;
+
+    &:first-child { border-top: 0; }
+
+    strong { display: block; color: var(--home-ink); font-weight: 700; font-size: 0.97rem; }
+    span { color: var(--home-muted); font-size: 0.85rem; }
+  }
+}
+
+// Certifications: badge images in a grid
+.about-badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1rem;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+
+  li { margin: 0 !important; padding: 0 !important; }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding: 1rem 0.75rem;
+    border: 1px solid var(--home-line);
+    border-radius: 0.5rem;
+    background: var(--home-surface);
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+
+    &:hover { border-color: #{$blue}; transform: translateY(-2px); }
+  }
+
+  img { width: 6rem; height: 6rem; object-fit: contain; margin-bottom: 0.65rem; }
+}
+
+.about-badge-name {
+  color: var(--home-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.about-badge-meta {
+  margin-top: 0.3rem;
+  color: var(--home-muted);
+  font-size: 0.78rem;
+}
+
+.about-contact { margin-bottom: 2rem; }
+
+.about-page .about-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--home-line);
+  font-size: 0.85rem;
+  color: var(--home-muted);
+  max-width: none;
+
+  i { color: #{$blue}; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-badges a { transition: none; }
+}
+
+// Footer privacy link
+footer .footer-sep { margin: 0 0.4rem; }
+footer a[href$="/privacy/"] { color: inherit; text-underline-offset: 0.15em; }
+footer a[href$="/privacy/"]:hover { color: var(--site-link); }
+
+// Privacy page: same text color and section headings as the About page
+.privacy-page {
+  color: var(--home-copy);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 42rem;
+
+  h2 {
+    font-size: 0.9rem !important;
+    font-weight: 850 !important;
+    letter-spacing: 0.09em !important;
+    text-transform: uppercase;
+    color: var(--home-muted) !important;
+    padding-bottom: 0.55rem;
+    margin: 2.5rem 0 1rem !important;
+    border-bottom: 1px solid var(--home-line);
+  }
+
+  strong { color: var(--home-ink); }
+  a { color: var(--site-link); text-underline-offset: 0.15em; }
+  em { color: var(--home-muted); }
+}
+
+// "Coming soon" label on nav items for pages that aren't ready yet
+#sidebar .nav-link .nav-soon {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.1rem 0.5rem;
+  border-radius: 9rem;
+  background: #{$cream};
+  color: #{$navy};
+  font: 750 0.72rem / 1.4 system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+}
+
+#sidebar .nav-link:has(.nav-soon) {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+
+  span:not(.nav-soon) { margin-right: 0.6rem; }
+}
+
+// Under-construction pages (Home Lab, Projects)
+.coming-soon {
+  max-width: 36rem;
+  margin: 1rem 0 3rem;
+  padding: 2rem;
+  border: 1px dashed var(--home-line);
+  border-radius: 0.5rem;
+  background: var(--home-surface);
+  color: var(--home-copy);
+  font-size: 1.05rem;
+  line-height: 1.65;
+
+  h2 {
+    margin: 1rem 0 0.5rem !important;
+    color: var(--home-ink);
+    font-size: 1.6rem !important;
+    font-weight: 850 !important;
+    letter-spacing: -0.02em;
+  }
+
+  p { margin: 0 0 1.25rem; }
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9rem;
+  background: #{$cream};
+  color: #{$navy};
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.coming-soon .coming-soon-link {
+  color: var(--site-link);
+  font-weight: 750;
+  text-underline-offset: 0.15em;
+}
+
+// The About page has its own "Hi, I'm Emad." heading, so hide Chirpy's "About" title there
+article:has(.about-page) > h1.dynamic-title { display: none; }
