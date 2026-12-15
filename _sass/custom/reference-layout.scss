@@ -2278,3 +2278,80 @@ body.post .content {
 // Dark mode: a deep navy header instead of cream, so it doesn't glare
 html[data-mode='dark'] body.post .content thead tr { background: #273d50 !important; }
 html[data-mode='dark'] body.post .content th { color: $cream !important; }
+
+// Code boxes: room for the icon plus "Copy", and keep the table style off Chirpy's code layout table
+body.post .content .code-header button { width: auto !important; min-width: 0; }
+body.post .content .highlight {
+  table, td, tr { border: 0 !important; background: transparent !important; width: auto; }
+  td { padding: 0 !important; }
+  td.rouge-gutter { padding-right: 1rem !important; }
+  tbody tr:hover { background: transparent !important; }
+  td:first-child { font-weight: 400; }
+}
+// Warning callouts use the same upright triangle as notes
+body.post .content blockquote.prompt-warning::before,
+body.post .content blockquote.prompt-danger::before { content: '\f071' !important; transform: none !important; }
+
+// Code boxes: Download next to Copy, and long boxes collapse to about 15 lines
+body.post .content {
+  .code-actions { display: flex; align-items: center; gap: 0.4rem; }
+
+  .code-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 2rem;
+    padding: 0 0.7rem;
+    border: 1px solid #52606b;
+    border-radius: 0.45rem;
+    color: $cream !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border-bottom: 1px solid #52606b !important;
+
+    i { font-size: 0.8rem; color: $cream; }
+    &:hover { background: rgba(255, 255, 255, 0.08); }
+  }
+
+  div.highlighter-rouge.code-foldable { position: relative; }
+
+  div.highlighter-rouge.code-folded .highlight {
+    max-height: 24rem;   // about 15 lines
+    overflow: hidden !important;
+  }
+
+  // soft fade so it's clear there is more
+  div.highlighter-rouge.code-folded .highlight::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2.75rem;
+    height: 4rem;
+    background: linear-gradient(to bottom, rgba(26, 40, 54, 0), var(--post-code-bg));
+    pointer-events: none;
+  }
+
+  .code-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 2.75rem;
+    border: 0;
+    border-top: 1px solid var(--post-code-line);
+    background: transparent;
+    color: #9fd3f5;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover { background: rgba(255, 255, 255, 0.05); }
+  }
+}
+body.post .content .code-header .code-download span {
+  margin: 0 !important; color: $cream !important; font-size: 0.8rem !important; font-weight: 600 !important;
+  letter-spacing: 0 !important; text-transform: none !important; line-height: 1 !important;
+}

@@ -170,6 +170,48 @@ script_includes:
         window.addEventListener('load', align);
         window.addEventListener('resize', align);
       });
+      /* Code boxes:
+         - a Download button next to Copy when the post lists the file under `downloads:` in its front matter
+         - boxes longer than 20 lines start collapsed to about 15 lines, with a button to show the rest */
+      (function () {
+        var downloads = {{ page.downloads | default: empty | jsonify }} || {};
+        document.querySelectorAll('article .content div.highlighter-rouge').forEach(function (box) {
+          var header = box.querySelector('.code-header');
+          var file = box.getAttribute('file');
+          if (header && file && downloads[file]) {
+            var a = document.createElement('a');
+            a.className = 'code-download';
+            a.href = downloads[file];
+            a.setAttribute('download', file);
+            a.setAttribute('aria-label', 'Download ' + file);
+            a.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i><span>Download</span>';
+            var copy = header.querySelector('button');
+            var actions = document.createElement('div');
+            actions.className = 'code-actions';
+            header.appendChild(actions);
+            actions.appendChild(a);
+            if (copy) actions.appendChild(copy);
+          }
+          var code = box.querySelector('.rouge-code pre') || box.querySelector('pre');
+          var lines = code ? code.textContent.replace(/\n$/, '').split('\n').length : 0;
+          if (lines > 20) {
+            box.classList.add('code-foldable', 'code-folded');
+            var more = document.createElement('button');
+            more.type = 'button';
+            more.className = 'code-more';
+            var label = file ? 'template' : 'code';
+            function setLabel() {
+              var c = box.classList.contains('code-folded');
+              more.innerHTML = '<i class="fas fa-chevron-' + (c ? 'down' : 'up') + '" aria-hidden="true"></i>' +
+                (c ? 'Show full ' + label + ' (' + lines + ' lines)' : 'Show less');
+              more.setAttribute('aria-expanded', c ? 'false' : 'true');
+            }
+            more.addEventListener('click', function () { box.classList.toggle('code-folded'); setLabel(); });
+            setLabel();
+            box.appendChild(more);
+          }
+        });
+      })();
       /* Screenshots fill the column; only small images (under 600px) keep their own size */
       document.querySelectorAll('article .content img').forEach(function (img) {
         function check() { if (img.naturalWidth && img.naturalWidth < 600) img.classList.add('is-small'); }
