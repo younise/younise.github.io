@@ -6,8 +6,6 @@ author: 'eyounis'
 layout: post
 guid: 'http://emadyounis.com/?p=2396'
 permalink: /the-next-chapter/
-enclosure:
-    - "https://s3.us-east-2.amazonaws.com/vmworld-europe-2019/HBI1973BE.mp4\r\n1780472914\r\nvideo/mp4\r\n"
 image:
   path: assets/img/2019/12/Next-Chapter.png
   alt: "Next Chapter"
@@ -15,11 +13,11 @@ categories:
     - Career
 ---
 
-Time is truly precious. With a blink of an eye, the years seem to be flying by, which makes it hard to believe in about another month marks four years at VMware for me. Its been a place with no shortage of learning and growing opportunities. I also feel incredibly blessed to have gotten the chance to work and collaborate with so many talented folks across the different business units within VMware.
+Time is truly precious. With a blink of an eye, the years seem to be flying by, which makes it hard to believe that in about a month I’ll mark four years at VMware. It’s been a place with no shortage of learning and growing opportunities. I also feel incredibly blessed to have gotten the chance to work and collaborate with so many talented folks across the different business units within VMware.
 
-I spent the first three years working alongside a group of highly-skilled technical marketing architects in the Cloud Platform business unit (CPBU), part of the R&amp;D organization at VMware. My first focus area was vCenter Server, a product I was familiar with and used as a customer. I started out helping customers migrate from vCenter Server for Windows to the vCenter Server Appliance (VCSA) and covering the vCenter Server product overall. We did these migrations using various methods with no to minimal downtime, depending on the customer environment. Of course, this was before the release of the first official migration tool, vCenter Server 6.0 U2m, announced during VMworld 2016.
+I spent the first three years working alongside a group of highly-skilled technical marketing architects in the Cloud Platform business unit (CPBU), part of the R&D organization at VMware. My first focus area was vCenter Server, a product I was familiar with and used as a customer. I started out helping customers migrate from vCenter Server for Windows to the vCenter Server Appliance (VCSA) and covering the vCenter Server product overall. We did these migrations using various methods with no to minimal downtime, depending on the customer environment. Of course, this was before the release of the first official migration tool, vCenter Server 6.0 U2m, announced during VMworld 2016.
 
-Once the official vCenter Server migration tool was available, it made sense to also focus on vSphere lifecycle. The vCenter Server migration tool not only copied data (inventory and configuration by default) from one platform to another (vCenter Server for Windows to the VCSA), the process was also an upgrade. During this time, I worked on a series of content that included scenarios and later an ebook to help customers with their vSphere upgrades. Adam Eckerle and I also started to create workshops that we delivered at various VMUGs, VMworld US, and VMworld EMEA. These workshops became in such high demand; this led to the creation of a team under the vSphere Tech Marketing managed by Adam to specifically help with vSphere lifecycle.
+Once the official vCenter Server migration tool was available, it made sense to also focus on vSphere lifecycle. The vCenter Server migration tool not only copied data (inventory and configuration by default) from one platform to another (vCenter Server for Windows to the VCSA), the process was also an upgrade. During this time, I worked on a series of content that included scenarios and later an ebook to help customers with their vSphere upgrades. Adam Eckerle and I also started to create workshops that we delivered at various VMUGs, VMworld US, and VMworld EMEA. These workshops were in such high demand that they led to the creation of a team under vSphere Tech Marketing managed by Adam to specifically help with vSphere lifecycle.
 
 Shortly after, in addition to vCenter Server, I started working on VMware Cloud on AWS (VMC) with a focus on hybridity and workload mobility. It was exciting being part of something like VMC from the beginning and getting the opportunity not only to influence the service but also work on new technology such as stretched clusters and hybrid linked mode. When it came to workload mobility, this was my first introduction to VMware HCX. An all-in-one platform that simplified workload mobility from any site, whether on-premises or cloud. Around this time, I had been in technical marketing for about 2 1/2 years and began to think about what I wanted to do next in my career.
 
