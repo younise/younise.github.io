@@ -1,0 +1,42 @@
+{
+  "__comments": "Template for decommissioning PSC node with converge CLI tool.",
+  "__version": "2.11.0",
+  "psc": {
+    "description": {
+      "__comments": [
+        "This section describes the PSC appliance which you want to",
+        "decommission and the ESXi host on which the appliance is running. "
+      ]
+    },
+    "managing_esxi_or_vc": {
+      "hostname": "esx-02.cpbu.corp",
+      "username": "root",
+      "password": "P@ssw0rd"
+    },
+    "psc_appliance": {
+      "hostname": "psc-01.cpbu.corp",
+      "username": "administrator@vsphere.local",
+      "password": "P@ssw0rd",
+      "root_password": "P@ssw0rd"
+    }
+  },
+  "vcenter": {
+    "description": {
+      "__comments": [
+        "This section describes the embedded vCenter appliance which is in ",
+        "replication with the provided PSC"
+      ]
+    },
+    "managing_esxi_or_vc": {
+      "hostname": "esx-02.cpbu.corp",
+      "username": "root",
+      "password": "P@ssw0rd"
+    },
+    "vc_appliance": {
+      "hostname": "vcsa-01.cpbu.corp",
+      "username": "administrator@vsphere.local",
+      "password": "P@ssw0rd",
+      "root_password": "P@ssw0rd"
+    }
+  }
+}

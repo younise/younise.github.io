@@ -1,0 +1,46 @@
+{
+  "__version": "2.11.0",
+  "__comments": "Template for VCSA with external Platform Services Controller converge",
+  "vcenter": {
+    "description": {
+      "__comments": [
+        "This section describes the vCenter appliance which you want to",
+        "converge and the ESXi host on which the appliance is running. "
+      ]
+    },
+    "managing_esxi_or_vc": {
+      "hostname": "esx-02.cpbu.corp",
+      "username": "root",
+      "password": "P@ssw0rd"
+    },
+    "vc_appliance": {
+      "hostname": "vcsa-01.cpbu.corp",
+      "username": "administrator@vsphere.local",
+      "password": "P@ssw0rd",
+      "root_password": "P@ssw0rd"
+    },
+    "ad_domain_info": {
+      "__comments": [
+        "Important Note: This section is needed only when PSC (Platform Services Controller) appliance is joined to a domain.",
+        "Remove this section if PSC appliance is not joined to a domain.",
+        "Keeping this section without valid values results in JSON validation errors."
+      ],
+      "domain_name": "cpbu.corp",
+      "username": "emad",
+      "password": "P@ssw0rd",
+      "dns_ip": "192.168.13.50"
+    }
+  },
+  "replication": {
+    "description": {
+      "__comments": [
+        "Important Note: Make sure you provide the information in this section very carefully, as this changes the replication topology.",
+        "Refer to the documentation for complete details. Remove this section if this is first converge operation in your setup.",
+        "This section provides details of the PSC node which will be set up as a replicated node for a new PSC on the target VCSA node."
+      ]
+    },
+    "partner": {
+      "hostname": "psc-02.cpbu.corp"
+    }
+  }
+}
