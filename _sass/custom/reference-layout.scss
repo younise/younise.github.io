@@ -1343,26 +1343,59 @@ article:has(.not-found) > h1.dynamic-title { display: none; }
   gap: 0.75rem;
 }
 
-.not-found .not-found-btn {
+// Site button: the one standard button style (soft 9px corners, like the cards and panels).
+// .site-btn = outlined (secondary), add .site-btn-primary for the solid one.
+// Inside a navy section, add .on-dark to the parent: cream solid, cream outline.
+.site-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
-  padding: 0 1.25rem;
+  padding: 0 1.15rem;
   border: 2px solid var(--home-ink) !important;
-  border-radius: 0.3rem;
+  border-radius: 0.55rem;
+  background: transparent;
   color: var(--home-ink) !important;
-  font-size: 1rem;
-  font-weight: 750;
-  text-decoration: none;
+  font: 750 0.95rem / 1 system-ui, sans-serif;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 
   &:hover { background: var(--home-tint); }
 }
 
-.not-found .not-found-btn-primary {
+.site-btn.site-btn-primary {
   background: var(--home-ink);
   color: var(--home-paper) !important;
 
   &:hover { background: var(--home-ink); opacity: 0.9; }
+}
+
+.on-dark .site-btn {
+  border-color: #{$cream} !important;
+  color: #{$cream} !important;
+
+  &:hover { background: rgba(255, 255, 255, 0.08); }
+}
+
+.on-dark .site-btn.site-btn-primary {
+  background: #{$cream};
+  color: #{$navy} !important;
+}
+
+// Homepage on phones: same 16px side margins as the other pages, and the photo sits
+// beside "Hi, I'm Emad." (like the About page) instead of stacking above it
+@media (max-width: 575.98px) {
+  body.home { --home-gutter: 1rem; }
+
+  body.home .home-intro.has-avatar {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 1.1rem;
+  }
+
+  body.home .home-avatar { width: 4.75rem; }
+  body.home #topbar { padding-inline: 0 !important; }  // menu button lines up as on the other pages
+  body.home .home-intro h1 { font-size: 2rem !important; }
 }
 
 // Archives page: matches the homepage and About page

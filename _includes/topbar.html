@@ -31,7 +31,7 @@
             {% elsif page.collection == 'tabs' %}
               <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
             {% else %}
-              <span>{{ page.title }}</span>
+              <span>{{ page.breadcrumb | default: page.title }}</span>
             {% endif %}
 
           {% elsif page.layout == 'category' or page.layout == 'tag' %}

@@ -3,6 +3,7 @@ layout: page
 title: Privacy
 permalink: /privacy/
 description: How emadyounis.com handles visitor data.
+panel: false   # no Recently Updated / Trending Tags column on this page
 ---
 
 <div class="privacy-page" markdown="1">

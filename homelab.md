@@ -4,6 +4,7 @@ title: Home Lab
 permalink: /homelab/
 description: "My home lab: the hardware, software and setups I use to learn and test."
 sitemap: false
+panel: false   # no Recently Updated / Trending Tags column on this page
 ---
 
 <div class="coming-soon">

@@ -4,6 +4,7 @@ title: Projects
 permalink: /projects/
 description: "Projects and tools I’ve built or contributed to."
 sitemap: false
+panel: false   # no Recently Updated / Trending Tags column on this page
 ---
 
 <div class="coming-soon">

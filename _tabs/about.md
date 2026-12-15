@@ -5,6 +5,7 @@ order: 5
 description: >-
   Emad Younis, Product Manager for VMware Cloud Foundation at Broadcom,
   with 20+ years in the data center.
+panel: false   # no Recently Updated / Trending Tags column on this page
 ---
 
 <div class="about-page">
