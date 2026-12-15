@@ -2228,3 +2228,53 @@ body.post #toc-wrapper .panel-heading,
 body.post #toc-wrapper #toc { border-left: 0 !important; }
 body.post #toc-wrapper .panel-heading { padding-left: 0 !important; }
 body.post #toc-wrapper .toc-link { font-size: 0.9375rem !important; padding-top: 0.45rem !important; padding-bottom: 0.45rem !important; }
+
+// Tables in posts: full column width, light border and rounded corners like the screenshots,
+// cream header row, 24px above and below like images and notes
+body.post .content {
+  .table-wrapper {
+    margin: 1.5rem 0;
+    border: 1px solid var(--home-line);
+    border-radius: 0.55rem;
+    overflow-x: auto;
+    background: var(--home-surface);
+  }
+
+  table {
+    width: 100%;
+    margin: 0 !important;
+    border-collapse: collapse;
+    font-size: 1rem;
+    color: var(--home-copy);
+    background: transparent !important;
+  }
+
+  thead tr { background: $cream !important; }
+
+  th {
+    padding: 0.75rem 1rem !important;
+    border: 0 !important;
+    color: $navy !important;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.75rem 1rem !important;
+    border: 0 !important;
+    border-top: 1px solid var(--home-line) !important;
+    background: transparent !important;
+  }
+
+  tbody tr { background: transparent !important; }
+  tbody tr:hover { background: var(--home-tint) !important; }
+  td:first-child { color: var(--home-ink); font-weight: 700; }
+}
+
+// Dark mode: a deep navy header instead of cream, so it doesn't glare
+html[data-mode='dark'] body.post .content thead tr { background: #273d50 !important; }
+html[data-mode='dark'] body.post .content th { color: $cream !important; }
