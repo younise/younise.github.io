@@ -1,0 +1,13 @@
+{% comment %}
+  Determine TOC state and return it through variable "enable_toc".
+  "On this page" only shows when a post has 3 or more sections (h2 headings);
+  a list with one or two items doesn't help readers.
+{% endcomment %}
+
+{% assign enable_toc = false %}
+{% if site.toc and page.toc %}
+  {% assign _h2_count = page.content | split: '<h2' | size | minus: 1 %}
+  {% if _h2_count >= 3 %}
+    {% assign enable_toc = true %}
+  {% endif %}
+{% endif %}
