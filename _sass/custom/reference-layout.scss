@@ -1656,3 +1656,575 @@ article:has(.archive-page) > h1.dynamic-title { display: none; }
 
 // The About page has its own "Hi, I'm Emad." heading, so hide Chirpy's "About" title there
 article:has(.about-page) > h1.dynamic-title { display: none; }
+
+// ===========================================================================
+// Post page template (from the "Post page — proposed template" mock)
+// One reading column, a single meta line, callouts, navy code blocks,
+// "On this page" on the right, and a new end of post.
+// ===========================================================================
+:root {
+  --post-warn-bg: #fbf1dc;
+  --post-warn-ink: #8a5a00;
+  --post-info-ink: #2b5f86;
+  --post-code-bg: #{$navy};
+  --post-code-line: #2c3d4f;
+}
+
+@mixin dark-post {
+  --post-warn-bg: #3a2f17;
+  --post-warn-ink: #f5b942;
+  --post-info-ink: #9cc7e4;
+  --post-code-bg: #0e1620;
+  --post-code-line: #2a3b4b;
+}
+
+html[data-mode='dark'] { @include dark-post; }
+@media (prefers-color-scheme: dark) { html:not([data-mode]) { @include dark-post; } }
+
+body.post {
+  // Reading column: about 70 characters a line
+  main article > header,
+  main article > .content,
+  main article > .post-end,
+  #tail-wrapper .post-more,
+  #tail-wrapper .post-older-newer {
+    max-width: 44rem;
+  }
+
+  #toc-solo-trigger { margin-top: 1.5rem; }
+
+  // --- Header -------------------------------------------------------------
+  .post-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 0.5rem;
+
+    h1 {
+      margin: 0;
+      color: var(--home-ink);
+      font-size: 2.8rem;
+      font-weight: 850;
+      letter-spacing: -0.045em;
+      line-height: 1.07;
+    }
+
+    .post-desc { margin: 0; color: var(--home-copy); font-size: 1.15rem; }
+  }
+
+  .post-topic {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.9rem;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    background: $cream;
+    color: $navy !important;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-decoration: none !important;
+    border-bottom: 0 !important;
+  }
+
+  .post-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    margin: 0 0 0.6rem !important;
+    color: var(--home-muted) !important;
+    font-size: 0.95rem;
+
+    em { font-style: normal; }
+    .readtime em { font-style: normal; }
+    span::before { content: none !important; display: none !important; }  // Chirpy adds its own dots
+  }
+
+  .post-byline-photo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--home-paper), 0 0 0 4px $blue;
+    margin-right: 0.15rem;
+  }
+
+  .post-byline-name { color: var(--home-ink); font-weight: 750; }
+
+  .post-updated {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--home-tint);
+    color: var(--post-info-ink);
+    font-weight: 750;
+
+    em, time { font-style: normal; }
+  }
+
+  // --- Body text ------------------------------------------------------------
+  .content {
+    color: var(--home-copy);
+    font-size: 1.125rem;
+    line-height: 1.75;
+
+    p, li { color: var(--home-copy); }
+    ul, ol { padding-left: 1.5rem; }
+    li + li { margin-top: 0.45rem; }
+
+    h2 {
+      margin: 2.75rem 0 1rem;
+      color: var(--home-ink);
+      font-size: 1.75rem;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    h3 { color: var(--home-ink); font-weight: 800; letter-spacing: -0.02em; }
+
+    // Screenshots: light frame, caption underneath
+    img:not(.emoji) {
+      border: 1px solid var(--home-line);
+      border-radius: 0.55rem;
+      background: #fff;
+      padding: 0.5rem;
+    }
+
+    .popup, .img-link { border-bottom: 0 !important; }
+
+    em.caption, p > em:only-child {
+      display: block;
+      margin-top: 0.5rem;
+      color: var(--home-muted);
+      font-size: 0.9rem;
+      font-style: normal;
+      text-align: center;
+    }
+
+    // Callouts (Chirpy prompts): info = blue, tip = blue, warning = amber
+    blockquote[class^='prompt-'] {
+      display: block;
+      position: relative;
+      margin: 1.5rem 0;
+      padding: 1rem 1.15rem 1rem 3.4rem;
+      border: 0;
+      border-radius: 0.55rem;
+      background: var(--home-tint);
+      color: var(--home-ink);
+      font-size: 1rem;
+      line-height: 1.6;
+
+      &::before {
+        position: absolute;
+        left: 1.1rem;
+        top: 1.15rem;
+        width: 1.2rem;
+        margin: 0 !important;
+        text-align: center;
+        color: var(--post-info-ink);
+        font-size: 1.05rem;
+      }
+
+      p { margin: 0; color: var(--home-ink); }
+    }
+
+    blockquote.prompt-warning, blockquote.prompt-danger {
+      background: var(--post-warn-bg);
+      &::before { color: var(--post-warn-ink); }
+    }
+
+    // Inline code
+    :not(pre) > code {
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.3rem;
+      background: var(--home-tint);
+      color: var(--home-ink);
+      font-size: 0.92em;
+    }
+
+    // Code blocks: navy, label on the left, Copy on the right
+    div.highlighter-rouge, figure.highlight {
+      margin: 1.25rem 0;
+      border-radius: 0.55rem;
+      background: var(--post-code-bg) !important;
+      overflow: hidden;
+    }
+
+    .code-header {
+      margin: 0;
+      padding: 0 0.5rem 0 1rem;
+      border-bottom: 1px solid var(--post-code-line);
+      background: transparent;
+
+      &::before { display: none !important; }
+
+      span {
+        margin-left: 0 !important;
+        color: #9fd3f5;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+
+        i { color: #9fd3f5; }
+      }
+
+      button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        height: 2rem;
+        padding: 0 0.7rem;
+        border: 1px solid #52606b;
+        border-radius: 0.45rem;
+        color: $cream;
+        font-size: 0.8rem;
+        font-weight: 600;
+
+        i { color: $cream; }
+        &::after { content: 'Copy'; }
+        &:hover { background: rgba(255, 255, 255, 0.08); }
+      }
+    }
+
+    .highlight {
+      background: transparent !important;
+      border-radius: 0 !important;
+
+      pre, code, td, table { background: transparent !important; }
+      code, pre { color: $cream; font-size: 0.875rem; line-height: 1.65; }
+      .lineno { color: #52606b !important; }
+
+      // Readable on navy in both modes
+      .c, .ch, .cd, .cm, .cpf, .c1, .cs { color: #8fa3b5; font-style: italic; }
+      .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss { color: #f5b942; }
+      .nt, .nl, .na, .nn, .nc, .nf, .nb, .py, .no, .nv { color: #7cafd0; }
+      .k, .kc, .kd, .kn, .kp, .kr, .kt { color: #9fd3f5; }
+      .m, .mi, .mf, .mh, .mo, .il { color: #f2a07b; }
+      .p, .o, .ow, .pi, .w, .err, .n, .nx, .gp { color: $cream; background: none; }
+    }
+  }
+
+  // --- End of post ------------------------------------------------------------
+  .post-end {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--home-line);
+  }
+
+  .post-end-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .post-end-tags, .post-share { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .post-pill, .post-share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--home-line) !important;
+    background: var(--home-surface);
+    color: var(--home-ink) !important;
+    font: 700 0.875rem / 1 system-ui, sans-serif;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease;
+
+    &:hover { background: var(--home-tint); }
+  }
+
+  .post-pill { min-height: 2.15rem; padding: 0 0.9rem; border-radius: 999px; }
+  .post-share-btn { min-height: 2.5rem; padding: 0 0.85rem; border-radius: 0.55rem; }
+  .post-share-icon { width: 2.5rem; padding: 0; justify-content: center; }
+
+  .post-author {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--home-line);
+    border-radius: 0.75rem;
+    background: var(--home-surface);
+  }
+
+  .post-author-photo {
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px var(--home-surface), 0 0 0 6px $blue;
+  }
+
+  .post-author-copy { flex: 1 1 16rem; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+
+  .post-author-label {
+    color: var(--home-muted);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .post-author-name { color: var(--home-ink); font-size: 1.25rem; font-weight: 850; letter-spacing: -0.02em; }
+  .post-author-bio { color: var(--home-copy); font-size: 0.95rem; line-height: 1.55; }
+
+  // More on this topic
+  .post-more { margin-top: 3rem; }
+
+  .post-section-label {
+    margin: 0 0 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--home-line);
+    color: var(--home-muted);
+    font-size: 0.875rem;
+    font-weight: 850;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .post-more-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+    gap: 0.9rem;
+  }
+
+  .post-more-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.1rem;
+    border: 1px solid var(--home-line);
+    border-radius: 0.55rem;
+    background: var(--home-surface);
+    color: var(--home-ink) !important;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease;
+
+    &:hover { border-color: $blue; }
+  }
+
+  .post-more-art {
+    flex: 0 0 3.25rem;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.5rem;
+    background: $navy;
+    color: $blue;
+    font-size: 1.35rem;
+  }
+
+  .post-more-grid > a:nth-child(odd) .post-more-art { background: $blue; color: $navy; }
+  .post-more-copy { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+  .post-more-title { font-size: 1rem; font-weight: 800; line-height: 1.3; }
+  .post-more-date { color: var(--home-muted); font-size: 0.82rem; em, time { font-style: normal; } }
+
+  // Older / newer
+  .post-older-newer {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.9rem;
+    margin: 1.5rem 0 3rem;
+  }
+
+  .post-on {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--home-line);
+    border-radius: 0.55rem;
+    color: var(--home-ink) !important;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease;
+
+    &:hover { border-color: $blue; }
+  }
+
+  .post-on-next { text-align: right; grid-column: -2; }
+  .post-on-label { color: var(--home-muted); font-size: 0.82rem; font-weight: 700; }
+  .post-on-title { font-size: 1rem; font-weight: 800; line-height: 1.3; }
+
+  // Right column: "On this page" only
+  #panel-wrapper .panel-heading {
+    color: var(--home-muted);
+    font-size: 0.8rem;
+    font-weight: 850;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  #toc-wrapper { top: 5rem; }
+}
+
+// Post page on phones: smaller title (same as the homepage), tighter space above "On this page"
+@media (max-width: 575.98px) {
+  body.post .post-head h1 { font-size: 2rem; }
+  body.post .post-head { gap: 0.75rem; }
+  body.post .content { font-size: 1.0625rem; }
+}
+
+// Dark mode: give the navy icon tiles in "More on…" an edge so they don't vanish into the card
+html[data-mode='dark'] body.post .post-more-art { box-shadow: inset 0 0 0 1px var(--home-line); }
+
+// Chirpy's hidden scroll bar for the contents keeps 48px of empty space above "On this page"; pull the button up into it
+@media (max-width: 1199.98px) {
+  body.post #toc-solo-trigger { margin-top: -1.75rem; }
+}
+
+// Even spacing in posts: images and notes get the same 24px above and below; text to text stays 16px;
+// headings keep extra space above them so sections stand apart
+body.post .content {
+  > p:has(> img), > p:has(> a > img), > p:has(> .popup) { margin: 1.5rem 0; }
+  > blockquote { margin: 1.5rem 0; }
+  em.caption, p > em:only-child { margin-top: 0.6rem; }
+}
+
+// Cleaner post images (closer to the mock):
+// screenshots lose the white box, tall ones are capped, and the feature image is shorter
+body.post .content img:not(.emoji) {
+  display: block;
+  width: 100% !important;     // every screenshot fills the reading column, so they all line up
+  max-width: 100%;
+  height: auto !important;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--home-line);
+  border-radius: 0.55rem;
+  object-fit: contain;
+}
+
+body.post article .preview-img.is-large img {
+  width: 100% !important;          // same width as the screenshots below
+  max-width: 100%;
+  max-height: none !important;
+  margin: 0 auto;
+  display: block;
+}
+
+// Small images (under 600px wide, like icons or tiny screenshots) aren't stretched and blurred
+body.post .content img.is-small:not(.emoji) { width: auto !important; }
+
+// ---------------------------------------------------------------------------
+// Post type scale: three small steps instead of seven, three weights instead of six
+//   labels 13px bold · small text 14px · notes and card titles 16px
+//   400 text · 700 links, pills, names · 850 headings
+// ---------------------------------------------------------------------------
+body.post {
+  .post-topic,
+  #toc-wrapper .panel-heading,
+  #panel-wrapper .panel-heading,
+  .post-section-label,
+  .post-author-label { font-size: 0.8125rem !important; font-weight: 700 !important; }
+
+  .post-byline,
+  .content em.caption, .content p > em:only-child,
+  #toc a, #toc li,
+  .post-pill,
+  .post-share-btn,
+  .post-author-bio,
+  .post-more-date,
+  .post-on-label { font-size: 0.875rem !important; }
+
+  #toc a { font-weight: 400 !important; }
+  #toc a.is-active-link, #toc .is-active-link { font-weight: 700 !important; }
+
+  .content blockquote[class^='prompt-'],
+  .content blockquote[class^='prompt-'] p,
+  .post-more-title,
+  .post-on-title { font-size: 1rem !important; }
+
+  .post-byline-name,
+  .post-pill, .post-share-btn,
+  .post-more-title, .post-on-title,
+  .post-on-label,
+  .post-topic { font-weight: 700 !important; }
+
+  .post-head h1,
+  .content h2,
+  .post-author-name { font-weight: 850 !important; }
+
+  .content h3 { font-weight: 850; }
+}
+
+// Breadcrumb and footer use the same 14px small text on every page
+#topbar #breadcrumb, #topbar #breadcrumb span { font-size: 0.875rem; }
+footer, footer p { font-size: 0.875rem; }
+body.post .content p:has(img) > em,
+body.post .content img + em { font-size: 0.875rem !important; }
+
+// A little more air between the title and the line under it (photo, name, dates, read time)
+body.post .post-head h1 { margin-bottom: 0.5rem; }
+body.post .post-byline { margin-bottom: 0.9rem !important; }
+
+// ---------------------------------------------------------------------------
+// Closer to the mock: "On this page", list spacing, note labels
+// ---------------------------------------------------------------------------
+@media (min-width: 1200px) {
+  // "On this page" sits 64px from the reading column instead of at the far right
+  body.post main { flex: 0 0 calc(44rem + 1.75rem + 4rem); max-width: calc(44rem + 1.75rem + 4rem); padding-right: 0 !important; }
+  body.post #panel-wrapper { flex: 0 0 15rem; max-width: 15rem; padding-left: 0 !important; }
+}
+
+body.post #toc-wrapper {
+  padding: 0 !important;
+  margin-top: 0 !important;
+  border: 0 !important;
+
+  .panel-heading { padding: 0 0 0.6rem !important; margin: 0 !important; }
+
+  .toc-list { margin: 0; padding: 0; border-left: 2px solid var(--home-line); list-style: none; }
+  .toc-list .toc-list { border-left: 0; padding-left: 0.75rem; }
+
+  .toc-link {
+    display: block;
+    margin-left: -2px;
+    padding: 0.4rem 0 0.4rem 0.9rem !important;
+    border-left: 2px solid transparent;
+    color: var(--home-muted) !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.35;
+    text-decoration: none !important;
+
+    &::before { display: none !important; }
+    &:hover { color: var(--home-ink) !important; }
+  }
+
+  .toc-link.is-active-link {
+    border-left-color: $blue;
+    color: var(--home-ink) !important;
+    font-weight: 700 !important;
+  }
+}
+
+.toc-border-cover { display: none !important; }
+
+// Lists: 10px between items, like the mock
+body.post .content li + li { margin-top: 0.625rem; }
+
+// Note labels
+body.post .content .callout-label { color: var(--post-info-ink); font-weight: 700; }
+body.post .content blockquote.is-note {
+  background: var(--post-warn-bg);
+  &::before { color: var(--post-warn-ink) !important; content: '\f071' !important; transform: none !important; }  // warning triangle, upright
+  .callout-label { color: var(--post-warn-ink); }
+}
+
+// "On this page": the line runs only beside the links (Chirpy also draws one beside the heading and the list box),
+// and the text is a step bigger: links 15px, heading 13px
+body.post #toc-wrapper .panel-heading,
+body.post #toc-wrapper #toc { border-left: 0 !important; }
+body.post #toc-wrapper .panel-heading { padding-left: 0 !important; }
+body.post #toc-wrapper .toc-link { font-size: 0.9375rem !important; padding-top: 0.45rem !important; padding-bottom: 0.45rem !important; }

@@ -15,28 +15,32 @@ script_includes:
 {% include toc-status.html %}
 
 <article class="px-1" data-toc="{{ enable_toc }}">
-  <header>
-    <h1 data-toc-skip>{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-desc fw-light mb-4">{{ page.description }}</p>
+  <header class="post-head">
+    {% assign _topic = page.categories | first %}
+    {% if _topic %}
+      <a class="post-topic" href="{{ site.baseurl }}/search/?topic={{ _topic | slugify }}">{{ _topic }}</a>
     {% endif %}
 
-    <div class="post-meta text-muted">
-      <!-- published date -->
-      <span>
-        {{ site.data.locales[lang].post.posted }}
-        {% include datetime.html date=page.date tooltip=true lang=lang %}
-      </span>
+    <h1 data-toc-skip>{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="post-desc">{{ page.description }}</p>
+    {% endif %}
 
-      <!-- lastmod date -->
+    <!-- one meta line: photo · name · date · (updated, only when set by hand) · read time -->
+    <div class="post-meta post-byline">
+      <img class="post-byline-photo" src="{{ site.avatar | relative_url }}" width="30" height="30" alt="">
+      <span class="post-byline-name">Emad Younis</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>{% include datetime.html date=page.date tooltip=true lang=lang %}</span>
       {% if page.last_modified_at and page.last_modified_at != page.date %}
-        <span>
-          {{ site.data.locales[lang].post.updated }}
-          {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
-        </span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span class="post-updated">{{ site.data.locales[lang].post.updated }} {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}</span>
       {% endif %}
+      <span class="dot" aria-hidden="true">·</span>
+      {% include read-time.html content=content prompt=true lang=lang %}
+    </div>
 
-      {% if page.image %}
+    {% if page.image %}
         {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
         {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
         {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
@@ -67,49 +71,6 @@ script_includes:
         });
       </script>
 
-      <div class="d-flex justify-content-between">
-        <!-- author(s) -->
-        <span>
-          {% if page.author %}
-            {% assign authors = page.author %}
-          {% elsif page.authors %}
-            {% assign authors = page.authors %}
-          {% endif %}
-
-          {{ site.data.locales[lang].post.written_by }}
-
-          <em>
-            {% if authors %}
-              {% for author in authors %}
-                {% if site.data.authors[author].url -%}
-                  <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
-                {%- else -%}
-                  {{ site.data.authors[author].name }}
-                {%- endif %}
-                {% unless forloop.last %}{{ '</em>, <em>' }}{% endunless %}
-              {% endfor %}
-            {% else %}
-              <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
-            {% endif %}
-          </em>
-        </span>
-
-        <div>
-          <!-- pageviews -->
-          {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
-            <span>
-              <em id="pageviews">
-                <i class="fas fa-spinner fa-spin small"></i>
-              </em>
-              {{ site.data.locales[lang].post.pageview_measure }}
-            </span>
-          {% endif %}
-
-          <!-- read time -->
-          {% include read-time.html content=content prompt=true lang=lang %}
-        </div>
-      </div>
-    </div>
   </header>
 
   {% if enable_toc %}
@@ -140,42 +101,95 @@ script_includes:
     {{ content }}
   </div>
 
-  <div class="post-tail-wrapper text-muted">
-    <!-- categories -->
-    {% if page.categories.size > 0 %}
-      <div class="post-meta mb-3">
-        <i class="far fa-folder-open fa-fw me-1"></i>
-        {% for category in page.categories %}
-          <a href="{{ site.baseurl }}/search/?topic={{ category | slugify }}">{{ category }}</a>
-          {%- unless forloop.last -%},{%- endunless -%}
-        {% endfor %}
-      </div>
-    {% endif %}
+  <div class="post-end">
+    <div class="post-end-row">
+      {% if page.tags.size > 0 %}
+        <div class="post-end-tags" aria-label="Tags">
+          {% for tag in page.tags %}
+            <a class="post-pill" href="{{ site.baseurl }}/search/?tag={{ tag | slugify }}">{{ tag }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
 
-    <!-- tags -->
-    {% if page.tags.size > 0 %}
-      <div class="post-tags">
-        <i class="fa fa-tags fa-fw me-1"></i>
-        {% for tag in page.tags %}
-          <a
-            href="{{ site.baseurl }}/search/?tag={{ tag | slugify }}"
-            class="post-tag no-text-decoration"
-          >
-            {{- tag -}}
-          </a>
-        {% endfor %}
+      {% assign _share_url = page.url | absolute_url %}
+      {% capture _share_title %}{{ page.title }}{% endcapture %}
+      <div class="post-share" aria-label="Share this post">
+        <a class="post-share-btn" target="_blank" rel="noopener"
+           href="https://www.linkedin.com/sharing/share-offsite/?url={{ _share_url | url_encode }}">
+          LinkedIn
+        </a>
+        <a class="post-share-btn post-share-icon" target="_blank" rel="noopener" aria-label="Share on X"
+           href="https://x.com/intent/post?text={{ _share_title | url_encode }}&url={{ _share_url | url_encode }}">
+          <i class="fab fa-x-twitter fa-fw" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="post-share-btn" id="post-copy-link" data-url="{{ _share_url }}">
+          <i class="fas fa-link fa-fw" aria-hidden="true"></i><span>Copy link</span>
+        </button>
       </div>
-    {% endif %}
-
-    <div
-      class="
-        post-tail-bottom
-        d-flex justify-content-between align-items-center mt-5 pb-2
-      "
-    >
-      {% include post-sharing.html lang=lang %}
     </div>
-    <!-- .post-tail-bottom -->
+
+    <section class="post-author" aria-label="About the author">
+      <img class="post-author-photo" src="{{ site.avatar | relative_url }}" width="72" height="72" alt="Emad Younis">
+      <div class="post-author-copy">
+        <span class="post-author-label">Written by</span>
+        <span class="post-author-name">Emad Younis</span>
+        <span class="post-author-bio">Product Manager for VMware Cloud Foundation at Broadcom, focused on building the modern private cloud.</span>
+      </div>
+    </section>
+
+    <script>
+      /* Notes: a leading "Note:" / "Update:" becomes a bold coloured label.
+         "Update:" stays blue (info); "Note:" uses the amber caution style, like the mock. */
+      document.querySelectorAll('article .content blockquote[class^="prompt-"]').forEach(function (q) {
+        var p = q.querySelector('p');
+        if (!p || !p.firstChild || p.firstChild.nodeType !== 3) return;
+        var m = p.firstChild.nodeValue.match(/^\s*(Note|Update|Updated|Tip|Important|Warning)\s*:\s*/i);
+        if (!m) return;
+        p.firstChild.nodeValue = p.firstChild.nodeValue.slice(m[0].length);
+        var label = document.createElement('strong');
+        label.className = 'callout-label';
+        label.textContent = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() + ':';
+        p.insertBefore(document.createTextNode(' '), p.firstChild);
+        p.insertBefore(label, p.firstChild);
+        /* A note that announces an update ("Note: Updated 3/18/21 …") stays blue with the info icon */
+        var isUpdate = /^updated?\b/i.test(p.childNodes[2] ? p.childNodes[2].nodeValue || '' : '');
+        if (/^(note|important|warning)$/i.test(m[1]) && !isUpdate) q.classList.add('is-note');
+      });
+      /* "On this page" starts level with the feature image (or the title when there is no image), like the mock */
+      document.addEventListener('DOMContentLoaded', function () {
+        var panel = document.getElementById('panel-wrapper');
+        var anchor = document.querySelector('article .preview-img') || document.querySelector('article .post-head h1');
+        if (!panel || !anchor) return;
+        function align() {
+          if (window.innerWidth < 1200) { panel.style.paddingTop = ''; return; }
+          panel.style.paddingTop = '0px';
+          var gap = anchor.getBoundingClientRect().top - panel.getBoundingClientRect().top;  /* both scroll together, so this works at any scroll position */
+          panel.style.paddingTop = Math.max(0, Math.round(gap)) + 'px';
+        }
+        align();
+        window.addEventListener('load', align);
+        window.addEventListener('resize', align);
+      });
+      /* Screenshots fill the column; only small images (under 600px) keep their own size */
+      document.querySelectorAll('article .content img').forEach(function (img) {
+        function check() { if (img.naturalWidth && img.naturalWidth < 600) img.classList.add('is-small'); }
+        if (img.complete) check(); else img.addEventListener('load', check);
+      });
+      /* The byline and author photos are not links (Chirpy wraps every image in a click-to-enlarge link) */
+      document.querySelectorAll('article .post-byline-photo, article .post-author-photo').forEach(function (img) {
+        var link = img.closest('a');
+        if (link) link.replaceWith(img);
+        img.setAttribute('draggable', 'false');
+      });
+      (function () {
+        var btn = document.getElementById('post-copy-link');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var label = btn.querySelector('span');
+          function done() { label.textContent = 'Link copied'; setTimeout(function () { label.textContent = 'Copy link'; }, 2000); }
+          if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.url).then(done, done); else done();
+        });
+      })();
+    </script>
   </div>
-  <!-- div.post-tail-wrapper -->
 </article>

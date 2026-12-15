@@ -1,0 +1,15 @@
+<!-- Older / newer post links at the bottom of a post -->
+<nav class="post-navigation post-older-newer" aria-label="More posts">
+  {% if page.previous.url %}
+    <a href="{{ site.baseurl }}{{ page.previous.url }}" class="post-on">
+      <span class="post-on-label"><span aria-hidden="true">←</span> Older</span>
+      <span class="post-on-title">{{ page.previous.title }}</span>
+    </a>
+  {% else %}<span></span>{% endif %}
+  {% if page.next.url %}
+    <a href="{{ site.baseurl }}{{ page.next.url }}" class="post-on post-on-next">
+      <span class="post-on-label">Newer <span aria-hidden="true">→</span></span>
+      <span class="post-on-title">{{ page.next.title }}</span>
+    </a>
+  {% endif %}
+</nav>
