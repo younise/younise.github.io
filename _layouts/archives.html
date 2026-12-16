@@ -6,7 +6,6 @@ layout: page
 ---
 
 {% assign posts = site.posts | where_exp: 'p', 'p.hidden != true' %}
-{% assign oldest = posts | last %}
 {% assign by_year = posts | group_by_exp: 'p', "p.date | date: '%Y'" %}
 {% assign topic_order = 'vSphere and vCenter,Cloud Automation,Hybrid Cloud,Events,Storage,Tools and Learning,Career' | split: ',' %}
 
@@ -20,14 +19,14 @@ layout: page
       <input id="archive-q" name="q" type="search" placeholder="Search posts" autocomplete="off" spellcheck="false">
     </form>
 
-    <p class="archive-summary" aria-live="polite">{{ posts.size }} posts since {{ oldest.date | date: '%Y' }}, newest first.</p>
+    <p class="archive-summary" aria-live="polite" hidden></p>
 
     <nav class="archive-topics" aria-label="Filter posts by topic">
-      <a href="{{ '/search/' | relative_url }}" data-topic="" aria-pressed="true">All <span>{{ posts.size }}</span></a>
+      <a href="{{ '/search/' | relative_url }}" data-topic="" aria-pressed="true">All</a>
       {%- for t in topic_order %}
         {%- assign t_posts = site.categories[t] %}
         {%- if t_posts %}
-          <a href="{{ '/search/' | relative_url }}?topic={{ t | slugify }}" data-topic="{{ t | slugify }}" aria-pressed="false">{{ t }} <span>{{ t_posts.size }}</span></a>
+          <a href="{{ '/search/' | relative_url }}?topic={{ t | slugify }}" data-topic="{{ t | slugify }}" aria-pressed="false">{{ t }}</a>
         {%- endif %}
       {%- endfor %}
     </nav>
@@ -47,10 +46,12 @@ layout: page
   {% for y in by_year %}
     <section class="archive-year" id="y{{ y.name }}" aria-labelledby="y{{ y.name }}-label">
       <h2 class="archive-year-head" id="y{{ y.name }}-label">
-        <span class="archive-year-num">{{ y.name }}</span>
-        <span class="archive-year-count">{{ y.size }} post{% if y.size != 1 %}s{% endif %}</span>
+        <button type="button" class="archive-year-toggle" aria-expanded="true" aria-controls="y{{ y.name }}-list">
+          <span class="archive-year-num">{{ y.name }}</span>
+          <i class="fas fa-chevron-down archive-year-chev" aria-hidden="true"></i>
+        </button>
       </h2>
-      <ol class="archive-list">
+      <ol class="archive-list" id="y{{ y.name }}-list">
         {% for post in y.items %}
           {% assign cat = post.categories | last %}
           {%- capture tag_slugs -%}{% for tg in post.tags %}{{ tg | slugify }} {% endfor %}{%- endcapture -%}
@@ -82,7 +83,6 @@ layout: page
     var tagBox = page.querySelector('.archive-tag-filter');
     var yearNav = page.querySelector('.archive-years');
     var empty = page.querySelector('.archive-empty');
-    var defaultSummary = summary.textContent;
     var params = new URLSearchParams(location.search);
     var state = { topic: params.get('topic') || '', tag: params.get('tag') || '', q: params.get('q') || '' };
 
@@ -101,6 +101,7 @@ layout: page
 
     function apply() {
       var terms = words(state.q), shown = 0, tagName = '';
+      var filtered = state.topic || state.tag || terms.length;
       rows.forEach(function (li) {
         var ok = (!state.topic || li.dataset.topic === state.topic) &&
                  (!state.tag || li.dataset.tags.indexOf(' ' + state.tag + ' ') > -1) &&
@@ -114,11 +115,12 @@ layout: page
       years.forEach(function (sec) {
         var n = sec.querySelectorAll('.archive-list li:not([hidden])').length;
         sec.hidden = n === 0;
-        sec.querySelector('.archive-year-count').textContent = n + (n === 1 ? ' post' : ' posts');
       });
+      // Years start collapsed; while searching or filtering, open every year that has a match
+      years.forEach(function (sec) { setOpen(sec, filtered ? true : sec._open); });
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(!state.tag && c.dataset.topic === state.topic)); });
-      var filtered = state.topic || state.tag || terms.length;
-      summary.textContent = filtered ? 'Showing ' + shown + ' of ' + rows.length + ' posts.' : defaultSummary;
+      summary.textContent = filtered ? 'Showing ' + shown + ' of ' + rows.length + ' posts.' : '';
+      summary.hidden = !filtered;
       tagBox.hidden = !state.tag;
       if (state.tag) page.querySelector('.archive-tag-name').textContent = tagName || state.tag;
       yearNav.hidden = !!filtered;
@@ -134,6 +136,33 @@ layout: page
       var qs = p.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
     }
+
+    // Collapsible years: closed by default, click a year to open or close it
+    function setOpen(sec, open) {
+      sec.classList.toggle('year-open', !!open);
+      sec.querySelector('.archive-year-toggle').setAttribute('aria-expanded', String(!!open));
+    }
+    page.classList.add('years-collapsible');
+    years.forEach(function (sec) {
+      sec._open = false;
+      sec.querySelector('.archive-year-toggle').addEventListener('click', function () {
+        sec._open = !sec.classList.contains('year-open');
+        setOpen(sec, sec._open);
+      });
+    });
+    // "Jump to a year" links (and a #y2017 address) open that year
+    function openFromHash() {
+      var sec = location.hash && page.querySelector(location.hash + '.archive-year');
+      if (sec) { sec._open = true; setOpen(sec, true); }
+    }
+    yearNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var sec = page.querySelector(a.getAttribute('href'));
+        if (sec) { sec._open = true; setOpen(sec, true); }
+      });
+    });
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
 
     input.value = state.q;
     apply();

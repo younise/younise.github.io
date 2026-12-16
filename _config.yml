@@ -79,6 +79,9 @@ license:
   enabled: false
 
 
+# Share image for pages without their own feature image (home, about, search...)
+social_preview_image: /assets/img/emad.png
+
 # The CDN endpoint for images.
 # Notice that once it is assigned, the CDN url
 # will be added to all image (site avatar & posts' images) paths starting with '/'
@@ -203,6 +206,11 @@ exclude:
   # Avoid conflicts with theme-provided static files
   - assets/robots.txt
   - assets/feed.xml
+  # Private notes: never build or publish
+  - TODO.md
+  - blog-ideas.md
+  - site-analysis.md
+  - _site_clarity_check
 
 jekyll-archives:
   enabled: [categories, tags]

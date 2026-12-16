@@ -19,6 +19,7 @@ layout: default
       <img class="home-avatar-photo" src="{{ site.avatar | relative_url }}" width="96" height="96" alt="Emad Younis">
       <span class="wave-hand" aria-hidden="true"><i class="fas fa-hand"></i></span>
     </div>
+    <script defer src="{{ '/assets/js/photo-fun.js' | relative_url }}"></script>
     <div class="home-intro-text">
       <h1>Hi, I’m Emad.</h1>
       <p>Product Manager for VMware Cloud Foundation at Broadcom, focused on building the modern private cloud.</p>
@@ -54,7 +55,6 @@ layout: default
       {% endcapture %}
       {% if featured %}
         <p class="home-post-meta">
-          <span class="home-feature-label">{% if post == recent_posts.first or post == visible_posts.first %}Latest{% else %}Featured{% endif %}</span>
           <span>{{ metadata }}</span>
         </p>
       {% endif %}

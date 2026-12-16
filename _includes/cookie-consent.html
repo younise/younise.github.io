@@ -1,0 +1,72 @@
+{% if site.analytics.google.id and site.analytics.google.id != empty %}
+<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie choice" hidden>
+  <p class="cookie-text">
+    This site uses Google Analytics cookies to see which posts people read.
+    <a href="{{ '/privacy/#cookies' | relative_url }}">Privacy</a>
+  </p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn" data-cookie="no">Decline</button>
+    <button type="button" class="cookie-btn is-primary" data-cookie="yes">Accept</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'analytics-consent';
+    var GA_ID = '{{ site.analytics.google.id }}';
+    var LOAD = {% if jekyll.environment == 'production' %}true{% else %}false{% endif %};
+    var banner = document.getElementById('cookie-banner');
+
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} }
+
+    function loadGA() {
+      if (!LOAD || window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    }
+
+    function clearGACookies() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') !== 0) return;
+        ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      });
+    }
+
+    function show() { banner.hidden = false; }
+    function hide() { banner.hidden = true; }
+
+    banner.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-cookie]');
+      if (!btn) return;
+      var choice = btn.getAttribute('data-cookie');
+      var had = get() === 'yes';
+      set(choice);
+      hide();
+      if (choice === 'yes') loadGA();
+      else { clearGACookies(); if (had && window.__gaLoaded) location.reload(); }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-cookie-settings]')) return;
+      e.preventDefault();
+      show();
+      banner.querySelector('[data-cookie="' + (get() === 'yes' ? 'yes' : 'no') + '"]').focus();
+    });
+
+    var saved = get();
+    if (saved === 'yes') loadGA();
+    else if (saved !== 'no') show();
+  })();
+</script>
+{% endif %}

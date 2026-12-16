@@ -1,0 +1,25 @@
+---
+layout: null
+sitemap: false
+# Custom sitemap: lists real posts and pages only. Leaves out redirect stubs
+# (old tag, category and WordPress addresses) and pages marked sitemap: false.
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for post in site.posts %}
+  {%- unless post.sitemap == false or post.hidden %}
+  <url>
+    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+  </url>
+  {%- endunless %}
+{%- endfor %}
+{%- assign all_pages = site.html_pages | concat: site.tabs %}
+{%- for page in all_pages %}
+  {%- if page.sitemap == false or page.layout == 'redirect' or page.layout == 'tag' or page.layout == 'category' or page.redirect_to or page.url == '/404.html' %}{% continue %}{% endif %}
+  {%- if page.url contains '/tags/' or page.url contains '/categories/' %}{% continue %}{% endif %}
+  <url>
+    <loc>{{ page.url | replace: '/index.html', '/' | absolute_url | xml_escape }}</loc>
+  </url>
+{%- endfor %}
+</urlset>

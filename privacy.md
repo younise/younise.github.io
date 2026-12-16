@@ -8,7 +8,7 @@ panel: false   # no Recently Updated / Trending Tags column on this page
 
 <div class="privacy-page" markdown="1">
 
-_Last updated: December 12, 2026_
+_Last updated: December 16, 2026_
 
 ## Who I am
 
@@ -18,13 +18,17 @@ There are no accounts, comments, newsletters or forms on this site, so I don't a
 
 ## Analytics
 
-I use **Google Analytics** to see which posts people read and how they find the site. It sets cookies in your browser and collects information such as the pages you view, how long you stay, the site that referred you, your approximate location (country or city), and your device and browser type. I only see this as combined reports. I don't use it to identify you, and I don't use it for advertising.
+This site uses **Google Analytics** to see which posts people read and how they find the site. It sets cookies in your browser and collects information such as the pages you view, how long you stay, the site that referred you, your approximate location (country or city), and your device and browser type. I only see this as combined reports. I don't use it to identify you, and I don't use it for advertising.
 
 Google processes this data under its own policy: [How Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
 ## Cookies
 
-The only cookies this site sets are the Google Analytics cookies described above. They usually start with `_ga` and last up to two years unless you clear them. The site doesn't use advertising or login cookies.
+The only cookies this site sets are the Google Analytics cookies described above, and only if you agree. On your first visit a small banner asks you to **Accept** or **Decline**. Analytics doesn't load until you click Accept, and if you decline, no analytics cookies are set. The site remembers your choice in your browser so it doesn't ask again.
+
+If you accept, the cookies usually start with `_ga` and last up to two years unless you clear them. The site doesn't use advertising or login cookies.
+
+<button type="button" class="cookie-btn cookie-settings" data-cookie-settings>Change my cookie choice</button>
 
 ## Embedded content from other websites
 
@@ -42,6 +46,7 @@ To show the page, your browser also connects to a few outside services. Like any
 ## Stored on your device
 
 - Your **light or dark mode** choice is saved in your browser so it stays the same as you move between pages.
+- Your **cookie choice** (Accept or Decline) is saved in your browser so the banner doesn't ask again.
 - The site can be installed as an app and keeps a **cached copy** of pages on your device so they load faster and work offline. You can clear it at any time in your browser settings.
 
 ## How long data is kept
@@ -50,7 +55,7 @@ I don't store any visitor data on this site myself. Google Analytics keeps detai
 
 ## Your choices and rights
 
-- **Opt out of analytics** by blocking cookies in your browser, using a content blocker, or installing the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
+- **Opt out of analytics** by clicking Decline on the cookie banner (you can [change your choice](#cookies) at any time), blocking cookies in your browser, using a content blocker, or installing the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 - **Clear what's stored** on your device at any time in your browser settings.
 - Depending on where you live, you may have the right to ask what data is held about you, or to have it deleted. Because I can't link analytics data to you by name, the quickest way is to clear your cookies. You can also [email me](mailto:emad@emadyounis.com) and I’ll help where I can.
 
