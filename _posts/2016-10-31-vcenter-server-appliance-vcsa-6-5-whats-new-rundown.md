@@ -132,7 +132,7 @@ Before I talk about the Web Client, let me state the C# (thick) client is gone a
 
 ![](/assets/img/2016/10/VCSA-6.5-Rest-APIs.png)
 
-![](/assets/img/2016/10/VCSA-6.5-API-Explorer-1024x500.png)
+![](/assets/img/2016/10/VCSA-6.5-API-Explorer.png)
 
 - **Datacenter CLI (DCLI)** – a native client for the REST APIs. 
     - Accessible via vCLI, VCSA Shell, Windows CMD prompt.

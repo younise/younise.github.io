@@ -58,7 +58,7 @@ Another feature that makes Ravello simple to use is Networking. Provide either a
 
 ![](/assets/img/2015/06/Ravello-Network.jpg)
 
-![](/assets/img/2015/06/Ravello-Elastic-1024x388.jpg)
+![](/assets/img/2015/06/Ravello-Elastic.jpg)
 
 Other settings include: VM start order, Application Scheduling, and Blueprint.
 

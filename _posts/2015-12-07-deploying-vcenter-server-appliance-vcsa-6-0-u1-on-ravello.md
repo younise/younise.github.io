@@ -58,7 +58,15 @@ There are a few things you should consider before starting this process.
 
     ![](/assets/img/2015/11/Ravello-VCSA-SCSI.jpg)
 
-4. Move Hard disks **8-11** to the new SCSI controller (SCSI controller 1) .\[table id=6 /\]
+4. Move Hard disks **8-11** to the new SCSI controller (SCSI controller 1).
+
+    | Hard disk | New virtual device node |
+    |---|---|
+    | Hard disk 8 | SCSI (1:0) |
+    | Hard disk 9 | SCSI (1:1) |
+    | Hard disk 10 | SCSI (1:2) |
+    | Hard disk 11 | SCSI (1:3) |
+
 5. Edit the VCSA settings in the vSphere web client. 
     - Click Manage other disks, and expand the hard disk you’re making the change to.
     - Change the Virtual Device Node to SCSI controller 1 and the next available SCSI Bus / Device number starting with 1:0.
@@ -129,8 +137,16 @@ Finally, done with the prep work and ready to start getting this bad boy on Rave
 3. Select the System tab, here you can increase the number of CPUs or RAM. By default a tiny deployment starts with 2 CPUs and 8GB of RAM.
 4. Go to the Disk tab and verify that the VCSA hard disks are in order. If not place them in the correct number order using the arrows.
 5. Select the Network tab and add a static IP address, Network Mask, Gateway, and DNS.
-6. Go to the Services tab, add the following services  
-    \[table id=7 /\]
+6. Go to the Services tab, add the following services:
+
+    | Service | Protocol | Port |
+    |---|---|---|
+    | SSH | TCP | 22 |
+    | HTTP | TCP | 80 |
+    | HTTPS (vSphere Web Client and API) | TCP | 443 |
+    | Appliance management (VAMI) | TCP | 5480 |
+    | vSphere Web Client | TCP | 9443 |
+
 7. After verifying all setting, save changes and click Publish.
 
     ![](/assets/img/2015/12/Ravello-Publish-VCSA.jpg)

@@ -88,9 +88,9 @@ A small summary of available free and paid for resources to use for your learnin
 - [VMware Hands On Labs ](http://labs.hol.vmware.com/HOL/catalogs/)(HOL)
 - [VMware Product Walkthroughs](http://featurewalkthrough.vmware.com/)
 - [VMware Education Instructor Led Videos](http://www.vmwarelearning.com/)
-- [VMware Self Paced eLearning](https:/mylearn.vmware.com/mgrReg/plan.cfm?plan=33611&ui=www_edu)
+- [VMware Self Paced eLearning](https://mylearn.vmware.com/mgrReg/plan.cfm?plan=33611&ui=www_edu)
 - [VMware Webinars](https://mylearn.vmware.com/mgrReg/plan.cfm?plan=48202&ui=www_edu) (recorded available)
-- [VMware Player](https://my.vmware.com/web/vmware/free#desktop_end_user_computing/vmware_player/7_0|PLAYER-710|product_downloads)
+- [VMware Player](https://my.vmware.com/web/vmware/free#desktop_end_user_computing/vmware_player/7_0%7CPLAYER-710%7Cproduct_downloads)
 - [VMware vSphere Hypervisor](http://www.vmware.com/products/vsphere-hypervisor)
 
 **Microsoft**

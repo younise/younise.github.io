@@ -38,7 +38,14 @@ Before we get started, we have to be sure we have everything we need:
 
 **Ports Required for Identity Appliance**
 
-\[table id=1 /\]
+| Port | Protocol | Direction | Used for |
+|---|---|---|---|
+| 22 | TCP | Inbound | SSH access to the appliance |
+| 5480 | TCP | Inbound | Appliance management interface (VAMI) |
+| 7444 | TCP | Inbound | Single Sign-On over HTTPS, from the vRA appliance, IaaS servers and users |
+| 53 | TCP, UDP | Outbound | DNS |
+| 123 | TCP, UDP | Outbound | NTP |
+| 389, 636 | TCP | Outbound | Active Directory (LDAP, LDAPS) |
 
 **Deploying the Identity Appliance**
 

@@ -26,22 +26,22 @@ I get daily requests asking where can I get a hold of images used to make the sh
 
 ![](/assets/img/2017/01/Penguin-1.png)
 
-###### [VCSA Penguin PNG File Download](https://emadyounis.com/?ddownload=892 "VCSA Penguin PNG File Download")
+###### [VCSA Penguin PNG File Download](/assets/img/delightful-downloads/2017/01/Penguin.png){: download="VCSA-Penguin.png" }
 
-###### [VCSA Penguin EPS File Download](https://emadyounis.com/?ddownload=894 "VCSA Penguin EPS File Download")
+###### [VCSA Penguin EPS File Download](/assets/img/delightful-downloads/2017/01/Penguin.eps){: download="VCSA-Penguin.eps" }
 
 ![](/assets/img/2019/04/VMWonAWS-Skyler-Robot.png)
 
-###### [VMWonAWS Skyler Robot PNG File Download](https://emadyounis.com/?ddownload=1902 "VMWonAWS Skyler Robot PNG File Download")
+###### [VMWonAWS Skyler Robot PNG File Download](/assets/img/delightful-downloads/2019/04/VMWonAWS-Skyler-Robot.png){: download="VMWonAWS-Skyler-Robot.png" }
 
 ![](/assets/img/2017/01/VMWonAWS-Fist-Bump.png)
 
-###### [VMWonAWS Fist Bump PNG File Download](https://emadyounis.com/?ddownload=1940 "VMWonAWS Fist Bump PNG File Download")
+###### [VMWonAWS Fist Bump PNG File Download](/assets/img/delightful-downloads/2019/04/VMWonAWS-Fist-Bump.png){: download="VMWonAWS-Fist-Bump.png" }
 
 ![](/assets/img/2017/01/VCSA-Loves-vSAN-Updaged.png)
 
-###### [VCSA Loves vSAN PNG File Download](https://emadyounis.com/?ddownload=1903 "VCSA Loves vSAN PNG File Download")
+###### [VCSA Loves vSAN PNG File Download](/assets/img/2017/01/VCSA-Loves-vSAN-Updaged.png){: download="VCSA-Loves-vSAN.png" }
 
 ![](/assets/img/2017/01/VCSA-and-vSAN-High-Five.png)
 
-###### [VCSA High Five vSAN PNG File Download](https://emadyounis.com/?ddownload=1941 "VCSA High Five vSAN PNG File Download")
+###### [VCSA High Five vSAN PNG File Download](/assets/img/delightful-downloads/2019/04/VCSA-and-vSAN-High-Five.png){: download="VCSA-High-Five-vSAN.png" }

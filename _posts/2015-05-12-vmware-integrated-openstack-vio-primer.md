@@ -57,7 +57,16 @@ Now that you have an basic understanding of what VIO is and its components lets 
 
 Usually when learning something new, one must be prepared to take on a new vocabulary as it relates to that subject. OpenStack is no different, using code names as it relates to these terms. Here is just a quick cheat sheet to get you up to speed and help you understand when you hear someone mention any of the OpenStack terms.
 
-\[table id=5 /\]
+| OpenStack name | What it does | How VIO provides it |
+|---|---|---|
+| Nova | Compute: deploys and deletes instances | vSphere clusters, through the vCenter driver |
+| Neutron | Networking | vSphere Distributed Switch (vDS) or NSX, through the NSX plugin |
+| Cinder | Block storage (volumes) | vSphere datastores, through the Cinder driver |
+| Glance | Image service | Images stored as VMDK, OVA or ISO |
+| Keystone | Identity and authentication | Runs on the VIO controllers |
+| Horizon | Web dashboard | The web portal for deploying and managing instances |
+| Heat | Orchestration | Runs on the VIO controllers |
+| Swift | Object storage | The VIO object storage VM |
 
 **Using VIO with vDS –vs- NSX**
 

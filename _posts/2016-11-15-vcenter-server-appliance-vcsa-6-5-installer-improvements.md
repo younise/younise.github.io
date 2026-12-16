@@ -30,7 +30,7 @@ The VCSA installer is now browser agnostic, which makes it more portable. Along 
 
 You may have noticed a couple of items missing from this list. Windows Authentication (SSPI) and Smart Card Authentication **will still require a plugin**. The Enhanced Authentication Plugin (EAP) will be available to enable these two functions.
 
-![](/assets/img/2016/11/Installer-EAP-1024x577.png)
+![](/assets/img/2016/11/Installer-EAP.png)
 
 A couple of things to mention about EAP:
 
@@ -41,7 +41,11 @@ A couple of things to mention about EAP:
 
 Finally, the installer now supports use on macOS, Linux, and Windows. As always check the documentation to see supported OS versions. The installer will have the following minimum hardware configuration requirements for best performance:
 
-\[table id=9 /\]
+| Operating system | Supported versions | Minimum hardware for best performance |
+|---|---|---|
+| Windows | Windows 7, 8, 8.1 and 10; Windows 2012, 2012 R2 and 2016 (64-bit) | 4 GB RAM, 2 CPUs with 4 cores at 2.3 GHz, 32 GB disk, 1 NIC |
+| Linux | SUSE 12, Ubuntu 14.04 | 4 GB RAM, 1 CPU with 2 cores at 2.3 GHz, 16 GB disk, 1 NIC (the CLI installer needs a 64-bit OS) |
+| Mac | macOS 10.9, 10.10, 10.11 and Sierra | 8 GB RAM, 1 CPU with 4 cores at 2.4 GHz, 150 GB disk, 1 NIC |
 
 ## Deployment
 
@@ -62,6 +66,12 @@ Along with the previous deployment sizes of Tiny-Large, this release introduces 
 - External Platform Services Controller size is now 2 vCPU & 4GB of RAM.
 - Embedded deployments (VCSA and PSC on the same VM) are now 2 vCPU and 10GB of RAM
 
-\[table id=8 /\]
+| Deployment size | vCPUs | Memory | Default storage | Hosts (up to) | VMs (up to) |
+|---|---|---|---|---|---|
+| Tiny | 2 | 10 GB | 250 GB | 10 | 100 |
+| Small | 4 | 16 GB | 290 GB | 100 | 1,000 |
+| Medium | 8 | 24 GB | 425 GB | 400 | 4,000 |
+| Large | 16 | 32 GB | 640 GB | 1,000 | 10,000 |
+| X-Large | 24 | 48 GB | 980 GB | 2,000 | 35,000 |
 
 The VCSA installer has improved significantly from the previous 6.0 release. Shout out to the vCenter team for listening to its customers and providing a better user experience.
