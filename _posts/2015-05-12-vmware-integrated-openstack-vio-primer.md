@@ -16,9 +16,11 @@ tags:
     - VIO
 ---
 
-![VIO-1](https://emadyounis.com/assets/img/2015/05/VIO-1.jpeg?resize=300%2C76)Your boss has requested that you look at OpenStack and what it would take to install it into your environment. One of the requirements is to leverage your current VMware infrastructure. Of course your plate is already full, and now you need to learn a new platform. Here are a few things that should ease your mind when considering OpenStack. First, OpenStack is a framework that can use your current hardware and software infrastructure. Second, OpenStack services allow integration at the software layer with vendors like VMware. Finally, OpenStack uses drivers to translate requests to calls on the software infrastructure. Why is this important? Let’s take a look at VMware Integrated OpenStack (VIO) to answer these questions.
+![VIO-1](/assets/img/2015/05/VIO-1.jpeg)
 
-<span style="text-decoration: underline;">**VMware Integrated OpenStack (VIO)**</span>
+Your boss has requested that you look at OpenStack and what it would take to install it into your environment. One of the requirements is to leverage your current VMware infrastructure. Of course your plate is already full, and now you need to learn a new platform. Here are a few things that should ease your mind when considering OpenStack. First, OpenStack is a framework that can use your current hardware and software infrastructure. Second, OpenStack services allow integration at the software layer with vendors like VMware. Finally, OpenStack uses drivers to translate requests to calls on the software infrastructure. Why is this important? Let’s take a look at VMware Integrated OpenStack (VIO) to answer these questions.
+
+**VMware Integrated OpenStack (VIO)**
 
 At this point you probably have some questions similar to the following:
 
@@ -29,7 +31,7 @@ At this point you probably have some questions similar to the following:
 
 First lets focus on VMware Integrated OpenStack (VIO) and what it is. Simply put VIO allows the use of OpenStack framework on your current VMware vSphere infrastructure. OpenStack services have VMware specific drivers and plugins built to translate requests to calls.
 
-![VIO OpenStack Services](https://emadyounis.com/assets/img/2015/05/VIO-OpenStack-Services.jpg?resize=644%2C387)
+![VIO OpenStack Services](/assets/img/2015/05/VIO-OpenStack-Services.jpg)
 
 Deploying VIO consists of a virtual appliance (vApp) to your vCenter. The vApp deploys two VMs: management-server (OMS) and openstack-template. The management VM deploys, configures, and manages VIO. The OpenStack template VM has the base images for the VIO VMs. A plugin is available in vCenter that will allow the deployment of a highly available OpenStack production environment. This environment will consist of 15 VMs:
 
@@ -51,38 +53,38 @@ Now that you have an basic understanding of what VIO is and its components lets 
 - vSphere Web Client plug-in is available for management. All instance deployment and management should be done from the Horizon web portal or OpenStack API.
 - Glance images can be either a VMDK, OVA, or ISO.
 
-<span style="text-decoration: underline;">**Do you spreken the OpenStack lingo?**</span>
+**Do you spreken the OpenStack lingo?**
 
 Usually when learning something new, one must be prepared to take on a new vocabulary as it relates to that subject. OpenStack is no different, using code names as it relates to these terms. Here is just a quick cheat sheet to get you up to speed and help you understand when you hear someone mention any of the OpenStack terms.
 
 \[table id=5 /\]
 
-**<span style="text-decoration: underline;">Using VIO with vDS –vs- NSX</span>**
+**Using VIO with vDS –vs- NSX**
 
 VIO supports vSphere Distributed Switch (vDS) or NSX via the Neutron plugin. Although supported, the vDS has limitations in a VIO environment compared to NSX. NSX can provide support for options such as security groups and fenced environments via Firewall. Here is a quick comparison:
 
-<span style="text-decoration: underline;">**vDS**</span>
+**vDS**
 
 - VLANs for Provider Networks
 - Layer 2 Support
 - Management Plane High Availability
 
-<span style="text-decoration: underline;">**NSX**</span>
+**NSX**
 
 - VLANs for Provider Networks
 - Layer 2 and 3 Support
-- NAT &amp; Floating IP Support
+- NAT & Floating IP Support
 - Security Groups
 - DHCP Service
 - Stateful distributed Firewall
 
-<span style="text-decoration: underline;">**The Benefits of VIO**</span>
+**The Benefits of VIO**
 
 VIO should not be mistaken for a VMware proprietary flavor of OpenStack, it in fact is based on a VMware OpenStack distribution recognized by the OpenStack Foundation. There are benefits for deploying VIO compared to using KVM or RHEL:
 
 - VMware administrators will not be as intimidated to learn OpenStack since they are all ready familiar with the underlying infrastructure.
 - Ease of deployment with a vAPP. More importantly it deploys a highly available production ready environment.
-- Free to customers who own the vCloud suite &amp; vSphere with Operations Management (vSOM).
+- Free to customers who own the vCloud suite & vSphere with Operations Management (vSOM).
 - One stop shop for support. VMware will provide support for OpenStack and VMware infrastructure. This will come at a cost of $200 per CPU. Keep in mind that VMware is eating it’s own dog food here and running a large OpenStack deployment internally using VIO on vSphere.
 - Ease of management such as adding or removing capacity.
 - Leveraging benefits of the vSphere environment such as DRS, HA, and vMotion.

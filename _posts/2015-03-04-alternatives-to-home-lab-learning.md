@@ -20,24 +20,25 @@ Home labs come with many benefits. From learning new technologies, studying for 
 - First is the up-front cost of purchasing the basic hardware, new or used. Depending on the your hardware requirements up-front costs can be high.
 - Second is the added cost of power. Hamsters don’t power your lab!
 
-![Home Lab-1](https://emadyounis.com/assets/img/2015/03/Home-Lab-1.jpg?resize=242%2C193)
+![Home Lab-1](/assets/img/2015/03/Home-Lab-1.jpg)
 
 - Third is the added cost of cooling your lab, unless you want to boil yourself with all of that powered hardware running at capacity. This has many factors depending on location within your home or co-location. However, I break this out at its own point as I’ve experienced labs set up by people who didn’t know they needed to have a cooling element. Don’t be those people.
-- Fourth is software &amp; licensing costs.
+- Fourth is software & licensing costs.
 
 After these costs factors above, over time you need to maintain your lab environment. As technology evolves, your hardware becomes obsolete or unsupported. This constant evolution necessitates ongoing upgrades. Also, keep in mind, new versions of software can also play a role in when you decide to upgrade your hardware. You can recoup some costs by selling your old hardware, but don’t expect to get too much.
 
 There are other costs associated with a home lab but you get the picture. Are there alternatives to learning without having a home lab? Of course there are and with these costs in mind I decided to write about some of the options you have for learning. Some of these options are free, while others are not.
 
-<span style="text-decoration: underline;">**Learning Styles**</span>  
-[![Home Lab-2](https://emadyounis.com/assets/img/2015/03/Home-Lab-2.jpg?resize=244%2C214)](https://emadyounis.com/assets/img/2015/03/Home-Lab-2.jpg)
+**Learning Styles**
+
+![Home Lab-2](/assets/img/2015/03/Home-Lab-2.jpg)
 
 Everyone learns at their own pace and in their own unique way. There’s really no standard approach, it’s what works best for you. There are those who are visual, auditory, kinesthetic, or a combination of these learning types. Here is a breakdown of these learning types.
 
 - **Auditory Learners** – Learns best by listening and associates sounds. These can be lectures, podcasts, discussions, or presentations.
 - **Visual Learners** – Learns effectively by watching or writing. These can videos, diagrams, or reading.
 
-![Home Lab-3](https://emadyounis.com/assets/img/2015/03/Home-Lab-3.jpg?resize=330%2C278)
+![Home Lab-3](/assets/img/2015/03/Home-Lab-3.jpg)
 
 - **Kinesthetic Learners** – Learns best hands-on. These can be labs, on the job scenarios, interactive demos, or simulator(s).
 
@@ -46,11 +47,11 @@ Once you have figured out what learning type works for you, next is to determine
 - **Interpersonal –** Learns in groups or with other people.
 - **Intrapersonal** – Prefers to learn alone.
 
-<span style="text-decoration: underline;">**Alternatives to Home Lab**</span>
+**Alternatives to Home Lab**
 
 Here we go, this is what you have been waiting for.
 
-![Home Lab-4](https://emadyounis.com/assets/img/2015/03/Home-Lab-4.jpg?resize=270%2C152)
+![Home Lab-4](/assets/img/2015/03/Home-Lab-4.jpg)
 
 **Online Hosted Labs** – In my opinion, hosted labs are a great quick way to getting started learning products(s). No setup required on your part which is a big plus. They are already too catered for a particular environment or product. Typically some sort of guide is associated with these labs. Using the guide throughout the lab helps understand the product(s) and how it works. With that said, always feel free to go exploring and to break things. These are both great ways to learn. One downside to hosted labs is that they are typically not updated quickly.
 
@@ -60,7 +61,9 @@ Here we go, this is what you have been waiting for.
 
 **Mentor(s)** – If you are aspiring for certain career goals or wanting to excel at various technologies, a mentor(s) is something to consider. Having someone in your corner to provide guidance as it relates to experience and knowledge. Mentors are also a good sounding board, allowing you to discuss and bounce ideas while learning. There are also benefits to being a mentor. Mentors are considered leaders, which helps affirm of your competence, and is a good way to give back to the community.
 
-**[![Home Lab-6](https://emadyounis.com/assets/img/2015/03/Home-Lab-6.jpg?resize=226%2C70)](https://emadyounis.com/assets/img/2015/03/Home-Lab-6.jpg)Social Media / Blogs** – There is no limitation on the number of resources available and those who produce it. Blogs are an excellent resource since they usually come from those working in the field and their experiences. RSS feeds are good way to keep up with your favorite blogger as well. When it comes to social media, tools like [Twitter](https://twitter.com/login) and [Google +](https://plus.google.com/) are a good place to start. Yes, I call them tools, especially if they are used correctly. Social media is a way to interact by asking and answering questions, but also a way to interact and get to know others. Keep in mind that anything you do or say is visible so be mindful and respectful of others.
+![Home Lab-6](/assets/img/2015/03/Home-Lab-6.jpg)
+
+**Social Media / Blogs** – There is no limitation on the number of resources available and those who produce it. Blogs are an excellent resource since they usually come from those working in the field and their experiences. RSS feeds are good way to keep up with your favorite blogger as well. When it comes to social media, tools like [Twitter](https://twitter.com/login) and [Google +](https://plus.google.com/) are a good place to start. Yes, I call them tools, especially if they are used correctly. Social media is a way to interact by asking and answering questions, but also a way to interact and get to know others. Keep in mind that anything you do or say is visible so be mindful and respectful of others.
 
 **Vendor Sites** – Vendor sites usually have documentation, videos, and other materials for their products on their sites. This is a good way to research and learn about the company and products.
 
@@ -74,9 +77,9 @@ Here we go, this is what you have been waiting for.
 
 **Public Cloud** – This one is both beneficial yet can be very costly. Deploying a lab environment in the cloud definitely has many benefits such as not worrying about hardware or any upgrades associate with them. Getting started is fairly quick and in no time you can start spinning virtual servers from anywhere. Of course, this comes at a price. Some providers charged per minute based on how long a virtual machine is powered on or based on if VMs are deployed. Make sure you read the fine print for this one. Some available options are Amazon’s AWS service, VMware’s vCloud Air, Microsoft Azure, just to name a few. There are also new players in town like [Ravello](http://www.ravellosystems.com/), who use nested virtualization and allow you to move workloads from VMware, Amazon, or Google across to their platform.
 
-<span style="text-decoration: underline;">**Alternative Lab Examples** </span>
+**Alternative Lab Examples** 
 
-[![Home Lab-5](https://emadyounis.com/assets/img/2015/03/Home-Lab-5.jpg?resize=195%2C59)](https://emadyounis.com/assets/img/2015/03/Home-Lab-5.jpg)
+![Home Lab-5](/assets/img/2015/03/Home-Lab-5.jpg)
 
 A small summary of available free and paid for resources to use for your learning pleasure.
 
@@ -130,7 +133,7 @@ A small summary of available free and paid for resources to use for your learnin
 - [Tech Field Day](http://techfieldday.com/)
 - [Virtual Box](https://www.virtualbox.org/wiki/Downloads)
 - [Parallels](https://www.parallels.com/)
-- [Excel Easy](http://www.excel-easy.com/) <span style="color: #ff0000;">**Update – Added 3/31/2015**</span>
+- [Excel Easy](http://www.excel-easy.com/) **Update – Added 3/31/2015**
 - [Pluralsight](http://www.pluralsight.com/)
 - [CBT Nuggets](http://www.cbtnuggets.com/)
 - [AutoLab](http://www.labguides.com/autolab/)
@@ -140,6 +143,6 @@ A small summary of available free and paid for resources to use for your learnin
 - [EMC e-Learning](https://education.emc.com/guest/training/elearning.aspx)
 - [NetApp University](https://learningcenter.netapp.com/content/public/production/learning_maps/customer/lm_customer_t2.html) (WBT are free)
 
-<span style="text-decoration: underline;">**Summary**</span>
+**Summary**
 
 The thing to consider is that a home lab is an investment in yourself with a cost over time. It is up to you to determine if this cost outweighs using some of the other methods. If you already own a home lab these could be additions to extended it. Either way you decide, the investment will pay off. Your growth and knowledge will help you to continue to move forward. A potential increase in salary is also another benefit. Also remember to pay it forward. Helping others by teaching or guiding is another rewarding way of learning. Your progression depends on the progression of others. I’m sure that there are other options available for home lab alternatives. Please let me know some of your favorites and I’ll be sure to add them to the list.

@@ -22,7 +22,7 @@ During VMworld Barcelona 2016, VMware announced vSphere 6.5. With lots of new fe
 
 Starting with the VCSA 6.5 ISO, improvements are easily visible when comparing to 6.O:
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-ISO.png?resize=1024%2C550)](https://emadyounis.com/assets/img/2016/10/VCSA-ISO.png)
+![](/assets/img/2016/10/VCSA-ISO.png)
 
 - The Migration Tool is now built into the VCSA installer.
 - One of the biggest asks from customers is now part of this release. VMware Update Manager (VUM) **no longer requires a Windows Server and runs natively on the VCSA**. Included on the ISO is Update Manager Download Service (UMDS). UMDS is available for those that have restrictions on internet connectivity to VUM.
@@ -30,7 +30,7 @@ Starting with the VCSA 6.5 ISO, improvements are easily visible when comparing t
 - My favorite part, the JSON templates have been updated and include improvements. This release includes around 30 templates covering install, upgrade, and migrate
 - The VCSA installer now sports a new modern look, independent of a browser. There is also support for macOS, Linux, and Windows. Deploying VCSA from my macOS, yes, please!
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Installer.png?resize=1024%2C619)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Installer.png)
+![](/assets/img/2016/10/VCSA-6.5-Installer.png)
 
 ## VCSA Only Features
 
@@ -43,20 +43,20 @@ As mentioned earlier the Migration Tool in the VCSA 6.5 is now built-in. This ve
 - More options for historical and performance data selection
 - VMware Update Manager migration part of the VCSA
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Migration.png?resize=709%2C113)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Migration.png)
+![](/assets/img/2016/10/VCSA-6.5-Migration.png)
 
 **vCenter High Availability**
 
-This solution consists of an Active, Passive, and Witness nodes. The Passive and Witness nodes are clones from the original (Active) vCenter Server. There are two supported workflows: Basic &amp; Advanced.
+This solution consists of an Active, Passive, and Witness nodes. The Passive and Witness nodes are clones from the original (Active) vCenter Server. There are two supported workflows: Basic & Advanced.
 
 - The Basic workflow will clone the nodes, and create rules for placement. DRS and Storage DRS are not requirements but provide automated placement when available. The Basic workflow is flexible, allowing the choice of node placement within a cluster or across clusters within a vCenter Server.
 - Placing nodes in different clusters, datacenters, or vCenter Servers requires the Advanced workflow. This is a manual process, including cloning of the nodes and placement.
 
-Remember, this is a <span style="font-weight: bold;">High Availability solution, not a Disaster Recovery solution. </span>Make sure to repeat that as you’re deploying VCHA.
+Remember, this is a **High Availability solution, not a Disaster Recovery solution.**Make sure to repeat that as you’re deploying VCHA.
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-VCHA.png?resize=1024%2C344)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-VCHA.png)
+![](/assets/img/2016/10/VCSA-6.5-VCHA.png)
 
-<span style="font-weight: bold;">Backup / Restore</span>
+**Backup / Restore**
 
 A native file-based solution allows the backup of an embedded or external deployment. Also supports the backup of individual appliances: VCSA or PSC.
 
@@ -67,17 +67,17 @@ A native file-based solution allows the backup of an embedded or external deploy
 - Launch the Restore workflow from the VCSA ISO and point to the protocol used to backup.
 - Deployed is a new VCSA, keeping its personality (FQDN, IP, UUID, etc.) and configuration including inventory.
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Backup.png?resize=1024%2C159)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Backup.png)
+![](/assets/img/2016/10/VCSA-6.5-Backup.png)
 
 **Management Interface**
 
 The VMware vSphere Appliance Management Interface (VAMI) has a new sexy facelift in 6.5.
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-VAMI.png?resize=1195%2C591)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-VAMI.png)
+![](/assets/img/2016/10/VCSA-6.5-VAMI.png)
 
 Not only that but new features that prove the much-needed visibility to the VCSA. This interface now shows CPU, Memory, and Network statistics. Also visibility to the VCSA Database statistics, disk space, and health providing improved monitoring. Syslog Configuration is now part of the VAMI as well.
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-VMAI-Monitoring.png?resize=1024%2C448)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-VMAI-Monitoring.png)
+![](/assets/img/2016/10/VCSA-6.5-VMAI-Monitoring.png)
 
 ## More Improvements
 
@@ -97,28 +97,28 @@ The ISO is the not the only place you’ll see improvements. The vCenter Server 
 - **Client Integration Plugin (CIP)** – is no longer required, replaced by native browser functions.
 - **Enhanced Authentication Plugin** – only If you plan on using Windows Authentication (SSPI) or Smart Card Authentication.
 
-[![](https://emadyounis.com/assets/img/2016/10/Windows-Auth.png?resize=986%2C522)](https://emadyounis.com/assets/img/2016/10/Windows-Auth.png)
+![](/assets/img/2016/10/Windows-Auth.png)
 
-[![](https://emadyounis.com/assets/img/2016/10/Smart-Card.png?resize=580%2C153)](https://emadyounis.com/assets/img/2016/10/Smart-Card.png)
+![](/assets/img/2016/10/Smart-Card.png)
 
 **Clients**
 
-Before I talk about the Web Client, let me state the C# (thick) client is gone and not available. The 6.0 version of the C# client will not work with a vSphere 6.5 environment. That was for you [<span style="font-weight: bold; color: #0000ff;">Adam</span>](https://twitter.com/eck79), hope you’re happy.
+Before I talk about the Web Client, let me state the C# (thick) client is gone and not available. The 6.0 version of the C# client will not work with a vSphere 6.5 environment. That was for you [**Adam**](https://twitter.com/eck79), hope you’re happy.
 
 - The new HTML5 “vSphere Client” based on the Fling is now available on the VCSA.
 - **vSphere Client is fully supported** in VCSA 6.5.
 - Limited functionality of the vSphere Client is available in this release.
 - Future updates of the vSphere Client will be available separately from vCenter Server.
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Clients.png?resize=580%2C181)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Clients.png)
+![](/assets/img/2016/10/VCSA-6.5-Clients.png)
 
-- vSphere Web Client – Adobe Flex (<span style="color: #0000ff;">**https://FQDN or IP Address of VCSA/vsphere<span style="color: #0000ff;">–</span>client**</span>)
-- vSphere Client -HTML5 (**<span style="color: #0000ff;">https://FDQN or IP Address of VCSA/UI</span>**)
-- Host Client – HTML5 (<span style="color: #0000ff;">**https://FQDN or IP Address of ESXi host/UI**</span> **-&gt; available since vSphere 6.0 Update 2**
-- vSphere Appliance Management – HTML5 (<span style="color: #0000ff;">**https://FQDN or IP Address of VCSA:5480**</span>)
+- vSphere Web Client – Adobe Flex (**https://FQDN or IP Address of VCSA/vsphere–client**)
+- vSphere Client -HTML5 (**https://FDQN or IP Address of VCSA/UI**)
+- Host Client – HTML5 (**https://FQDN or IP Address of ESXi host/UI** **-&gt; available since vSphere 6.0 Update 2**
+- vSphere Appliance Management – HTML5 (**https://FQDN or IP Address of VCSA:5480**)
 - PSC Management UI – HTML5 **-&gt;** **available since vSphere 6.0 Update 1**
-    - External deployments (<span style="color: #0000ff;">**https://FQDN or IP Address of PSC/PSC**<span style="color: #000000;">)</span></span>
-    - Embedded deployments (**<span style="color: #0000ff;">[https://FQDN or IP Address of VCSA/PSC](https://FQDN%20or%20IP%20Address%20of%20VCSA/PSC)</span>**<span style="color: #000000;">)</span>
+    - External deployments (**https://FQDN or IP Address of PSC/PSC**)
+    - Embedded deployments (**[https://FQDN or IP Address of VCSA/PSC](https://FQDN%20or%20IP%20Address%20of%20VCSA/PSC)**)
 
 **Web Client** has received love this release with performance improvements and live refresh. The days of hitting the refresh button are over, it now happens in real time! The Related Object tab is gone, replaced with a flat menu comparable to the C# client. Also, renamed is the Manage tab to Configure, more intuitive of the available tasks.
 
@@ -126,22 +126,23 @@ Before I talk about the Web Client, let me state the C# (thick) client is gone a
 
 - Simplified Bash Shell now just type “shell”
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Bash-Shell.png?resize=580%2C278)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Bash-Shell.png)
+![](/assets/img/2016/10/VCSA-6.5-Bash-Shell.png)
 
 - REST APIs / API Explorer.
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Rest-APIs.png?resize=580%2C205)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-Rest-APIs.png)
+![](/assets/img/2016/10/VCSA-6.5-Rest-APIs.png)
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-API-Explorer-1024x500.png?resize=580%2C283)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-API-Explorer.png)
+![](/assets/img/2016/10/VCSA-6.5-API-Explorer-1024x500.png)
 
 - **Datacenter CLI (DCLI)** – a native client for the REST APIs. 
     - Accessible via vCLI, VCSA Shell, Windows CMD prompt.
     - DCLI also has you covered with auto-tab completion, no need to remember commands.
 
-**Note:** example below using SSH from my Mac to VCSA 6.5.
+> Note: example below using SSH from my Mac to VCSA 6.5.
+{: .prompt-info }
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-DCLI-1.png?resize=580%2C278)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-DCLI-1.png)
+![](/assets/img/2016/10/VCSA-6.5-DCLI-1.png)
 
-[![](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-DCLI-2.png?resize=580%2C278)](https://emadyounis.com/assets/img/2016/10/VCSA-6.5-DCLI-2.png)
+![](/assets/img/2016/10/VCSA-6.5-DCLI-2.png)
 
 The VCSA has seen a lot of improvements since its initial release in vSphere 5.0. Now with the vSphere 6.5 release, the VCSA will show why it’s the first choice deployment. In this release the VCSA has an abundant amount of exclusive features and improvements. Not only that, now there are Migration Tools that will do all the heavy lifting to get you there. Future blog posts will cover these feature and improvements more in depth, so stay tuned. In the mean time start planning those VCSA deployments and migrations 🙂

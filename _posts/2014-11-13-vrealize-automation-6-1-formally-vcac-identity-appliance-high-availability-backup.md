@@ -17,7 +17,7 @@ image:
   alt: "vRealize Automation identity appliance high availability"
 ---
 
-In a [previous post](http://emadyounis.com/vrealize-automation/vrealize-automation-6-1-formally-vcloud-automation-center-identity-appliance-deployment-configuration/ "vRealize Automation 6.1 (formally vCloud Automation Center) – Identity Appliance – Deployment / Configuration"), we discussed the importance of SSO as it relates to vRA (vRealize Automation). We also demonstrated how to deploy &amp; configure the vRA identity appliance. Due to the nature of the identity appliance we need to make sure that SSO is in a high available state. There currently is no native HA feature built in, so what are our options for protecting the identity appliance you ask? Here are some options:
+In a [previous post](/vrealize-automation-6-1-formally-vcloud-automation-center-identity-appliance-deployment-configuration/), we discussed the importance of SSO as it relates to vRA (vRealize Automation). We also demonstrated how to deploy & configure the vRA identity appliance. Due to the nature of the identity appliance we need to make sure that SSO is in a high available state. There currently is no native HA feature built in, so what are our options for protecting the identity appliance you ask? Here are some options:
 
 1. The first option is leveraging vSphere HA, which is the recommend method.
 2. The use of FT (Fault Torrance) could be another method; the identity appliance is within the one vCPU boundary.
@@ -28,7 +28,7 @@ In a [previous post](http://emadyounis.com/vrealize-automation/vrealize-automati
 
 How to configure SSO for high availability with vRA 6.1 can be found [here](http://www.vmware.com/files/pdf/products/vCloud/VMW-vRealize-Automation-61-Deployment-Guide-HA-Configurations.pdf).
 
-<span style="text-decoration: underline;">**Backups Save Lives!**</span>
+**Backups Save Lives!**
 
 Does having high availability guarantee 99% up time? How often do we design with HA in mind? Yet gremlins, not ones in the movies but the datacenter kind, can cause the unexpected. Better yet are we protected from ourselves, meaning human error? These questions and concerns lead to making sure there is some sort of “plan B”. Backups provide a plan that minimizes your downtime and saves your bacon, yes I said it! SSO is a critical component of any vRA deployment, regular scheduled backups of the should be in place. Especially when changes to configuration, tenants and identity store(s) occur. Here are a few methods to backing up the identity appliance (SSO):
 
@@ -38,20 +38,21 @@ Does having high availability guarantee 99% up time? How often do we design with
 4. Cloning / Snapshot – a lot of up keep here, use as temporary solution only.
 5. 3rd party backup solutions.
 
-<span style="text-decoration: underline;">**Backup of Identity Appliance SSO database using vdcbackup**</span>
+**Backup of Identity Appliance SSO database using vdcbackup**
 
 1. Log in identity appliance console.
 2. Create a backup directory “**mkdir /backup**“.
-3. Run the following [command](https://emadyounis.com/assets/img/2014/11/Identity-Appliance-DB-backup.jpg) “**/usr/lib/vmware-vmdir/bin/vdcbackup <span style="color: #ff0000;">(space)</span> /storage/db/vmware-vmdir /backup/**“.
-4. Verify the following files (data.mdb &amp; lock.mdb)are in the backup directory “/backup”.
+3. Run the following [command](/assets/img/2014/11/Identity-Appliance-DB-backup.jpg) “**/usr/lib/vmware-vmdir/bin/vdcbackup (space) /storage/db/vmware-vmdir /backup/**“.
+4. Verify the following files (data.mdb & lock.mdb)are in the backup directory “/backup”.
 
-[![](https://emadyounis.com/assets/img/2014/11/Identity-Appliance-DB-backup-2.jpg?resize=312%2C32)](https://emadyounis.com/assets/img/2014/11/Identity-Appliance-DB-backup-2.jpg)
+![](/assets/img/2014/11/Identity-Appliance-DB-backup-2.jpg)
 
-**<span style="color: #ff0000;">Note:</span> Copy the cert located in “/etc/vmware-sso/keys” , copy files offline using a tool such as WinSCP.**
+> Note: Copy the cert located in “/etc/vmware-sso/keys” , copy files offline using a tool such as WinSCP.
+{: .prompt-info }
 
-**![](https://emadyounis.com/assets/img/2014/11/Backup1.jpeg?resize=259%2C194)**
+![](/assets/img/2014/11/Backup1.jpeg)
 
-<span style="text-decoration: underline;">**\*Bonus: Some Troubleshooting Tips\***</span>
+**\*Bonus: Some Troubleshooting Tips\***
 
 1. VMware Knowledge base is your best friend, most of the errors related to SSO can be found in a knowledge base search.
 2. Know where your logs are located: 
