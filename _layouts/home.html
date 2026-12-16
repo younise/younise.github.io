@@ -19,7 +19,7 @@ layout: default
       <img class="home-avatar-photo" src="{{ site.avatar | relative_url }}" width="96" height="96" alt="Emad Younis">
       <span class="wave-hand" aria-hidden="true"><i class="fas fa-hand"></i></span>
     </div>
-    <script defer src="{{ '/assets/js/photo-fun.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/photo-fun.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <div class="home-intro-text">
       <h1>Hi, I’m Emad.</h1>
       <p>Product Manager for VMware Cloud Foundation at Broadcom, focused on building the modern private cloud.</p>

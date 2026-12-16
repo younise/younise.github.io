@@ -16,7 +16,7 @@ own_h1: true   # the page has its own "Hi, I'm Emad." heading
     <img class="about-photo" src="{{ site.avatar | relative_url }}" width="116" height="116" alt="Emad Younis">
     <span class="wave-hand" aria-hidden="true"><i class="fas fa-hand"></i></span>
   </div>
-  <script defer src="{{ '/assets/js/photo-fun.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/photo-fun.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <div class="about-intro-text">
     <h1>Hi, I’m Emad.</h1>
     <p class="about-role">Product Manager for VMware Cloud Foundation at Broadcom</p>
