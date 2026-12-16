@@ -5,8 +5,11 @@
 # Jekyll
 ## Ignore site directories.
 _site
-_site_dev
+_site_*/
 TODO.md
 blog-ideas.md
 site-analysis.md
 _drafts/
+
+# Installed gems: GitHub installs its own copy when it builds the site
+vendor/

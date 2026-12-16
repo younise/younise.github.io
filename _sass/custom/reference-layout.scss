@@ -1066,14 +1066,19 @@ body:not(.home) #main-wrapper {
 .about-page .about-disclaimer {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--home-line);
-  font-size: 0.85rem;
-  color: var(--home-muted);
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #{$blue};
+  border-radius: 0.55rem;
+  background: var(--home-tint);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--home-ink);
   max-width: none;
 
-  i { color: #{$blue}; }
+  i { flex: 0 0 auto; font-size: 1.35rem; color: #{$blue}; }
 }
 
 @media (prefers-reduced-motion: reduce) {
