@@ -86,7 +86,7 @@ layout: page
     var params = new URLSearchParams(location.search);
     var state = { topic: params.get('topic') || '', tag: params.get('tag') || '', q: params.get('q') || '' };
 
-    // Text to search for each row: its title, topic and tags now; the full post text once the index loads
+    /* Text to search for each row: its title, topic and tags now; the full post text once the index loads */
     rows.forEach(function (li) {
       li._text = (li.textContent + ' ' + li.dataset.tagNames.replace(/[|=]/g, ' ')).toLowerCase();
     });
@@ -116,7 +116,7 @@ layout: page
         var n = sec.querySelectorAll('.archive-list li:not([hidden])').length;
         sec.hidden = n === 0;
       });
-      // Years start collapsed; while searching or filtering, open every year that has a match
+      /* Years start collapsed; while searching or filtering, open every year that has a match */
       years.forEach(function (sec) { setOpen(sec, filtered ? true : sec._open); });
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(!state.tag && c.dataset.topic === state.topic)); });
       summary.textContent = filtered ? 'Showing ' + shown + ' of ' + rows.length + ' posts.' : '';
@@ -137,7 +137,7 @@ layout: page
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
     }
 
-    // Collapsible years: closed by default, click a year to open or close it
+    /* Collapsible years: closed by default, click a year to open or close it */
     function setOpen(sec, open) {
       sec.classList.toggle('year-open', !!open);
       sec.querySelector('.archive-year-toggle').setAttribute('aria-expanded', String(!!open));
@@ -150,7 +150,7 @@ layout: page
         setOpen(sec, sec._open);
       });
     });
-    // "Jump to a year" links (and a #y2017 address) open that year
+    /* "Jump to a year" links (and a #y2017 address) open that year */
     function openFromHash() {
       var sec = location.hash && page.querySelector(location.hash + '.archive-year');
       if (sec) { sec._open = true; setOpen(sec, true); }
